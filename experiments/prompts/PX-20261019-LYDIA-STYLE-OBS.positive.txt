@@ -1,0 +1,11 @@
+Redraw the girl in @image1 so that her illustration style fits alongside the character artwork in @image2 in the same visual novel.
+
+Use @image1 as the primary source for Lydia's character design. Preserve her recognizable face, apparent age, green eyes, warm red chin-length hair, matching small brown ribbon bows on both sides of her head, gentle smile, and existing pose. Preserve her white blouse, brown ribbon tie, brown fitted waist cincher with six brass buttons, teal pleated skirt with gold hem trim, opaque black tights, and brown lace-up boots. Keep the full-body framing, body proportions, and all clothing designs.
+
+Use @image2 only as a reference for drawing and coloring technique. Bring Lydia's contour lines, facial linework, eyelashes, iris detailing, hair strands, highlights, and clothing shading closer to that reference.
+
+Use clear, controlled dark outlines and carefully separated hair strands. Replace the broad regular band of hair highlights with smaller, more delicate highlights following the hair. Simplify the glossy, strongly modeled shading on the blouse and skirt into restrained anime cel shading consistent with @image2. Preserve readable fabric folds and Lydia's original clothing colors. Keep her skin softly shaded and her green eyes luminous.
+
+Lydia must remain the girl from @image1. Do not transfer the reference character's face, silver hair, purple eyes, hat, cape, costume, accessories, or background.
+
+Show one complete standing character against a plain light warm-gray background, with both boots and both hair ribbons visible. No lettering or decorative frame.

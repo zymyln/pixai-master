@@ -1,4 +1,4 @@
-# PixAI Master 0.1.4
+# PixAI Master 0.1.5
 
 ## 安装位置
 
@@ -40,7 +40,7 @@ $pixai-master 诊断这张图为什么不自然，并给下一版提示词。
 - `CHANGELOG.md`：版本变化记录。
 - `references/`：模型、提示词、风格、参考编辑、排错和原始手册。
 - `workflows/`：RPG CG、立绘、表情、参考图、诊断、实验流程。
-- `characters/`：角色档案模板与伊蕾娜/妮诺草案。
+- `characters/`：角色档案模板、伊蕾娜/妮诺草案与莉迪娅项目候选方向。
 - `experiments/`：实验 CSV、案例模板和经验晋升规则。
 - `evals/`：固定测试用例、评分标准和测试结果。
 - `assets/`：交付模板和提示词记录卡。
@@ -69,7 +69,7 @@ python scripts/validate_skill.py
 - 必要文件是否齐全
 - `SKILL.md` 名称和描述
 - `agents/openai.yaml` 元数据
-- `VERSION` 是否为 `0.1.4`
+- `VERSION` 是否为 `0.1.5`
 - 实验 CSV 表头
 - 原始手册校验和
 - Markdown 相对链接
@@ -105,13 +105,21 @@ python scripts/validate_skill.py
 - 保留 `[UI]/[OBS]/[HEURISTIC]/[UNKNOWN]` 证据等级。
 - 新增 `experiments/whole-redraw/` 独立实验记录目录。
 
+## v0.1.5 变化
+
+- [莉迪娅候选档案](characters/lydia.md)：记录用户选图方向、实际确认的 Haruka 参数和仍待验证的迁移目标。
+- [跨角色画风一致性](workflows/style-consistency.md)：区分角色设计与绘制标准，分别检查身份保留和画风接近。
+- [默认负面词偏好](references/negative-prompt-defaults.md)：合并完整默认与补充词、交付前处理冲突。
+- 探索可无底图随机多次取样，验证轮再控制变量；已收录造型回顾、认可基线、首轮迁移观察及待试方案四条记录。
+- 本次是基于用户反馈的指令与案例迭代，未运行新的 PixAI 出图，不代表画风迁移已成功。检查结果见 [回归走查](evals/lydia-regression.md)。
+
 ## 回滚
 
 保留上一版本的完整 ZIP。需要回滚时，删除/移走当前 `pixai-master/`，解压上一版 ZIP，确认 `$pixai-master` 能被发现。
 
 ## 跨电脑迁移
 
-- 使用 `pixai-master-v0.1.4.zip`。
+- 使用完整 Git 工作副本，或与 VERSION 对应的已验证迁移 ZIP；本轮没有生成 v0.1.5 ZIP。
 - ZIP 内只有一个顶层 `pixai-master/` 文件夹。
 - 所有 Skill 内引用使用相对路径。
 - 不包含账号、令牌、私人图片或绝对机器路径。

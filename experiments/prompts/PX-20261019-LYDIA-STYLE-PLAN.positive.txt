@@ -1,0 +1,11 @@
+Create a new character sprite belonging to the same visual novel illustration set as @image1.
+
+Use @image1 as the primary reference for the drawing and rendering style. Match its contour line weight, facial linework, eyelash and iris detailing, hair strand treatment, highlight shapes, skin shading, fabric shading, and overall density of detail. The new character should look naturally consistent beside @image1 in the same game.
+
+Use @image2 as the character design reference for Lydia. She is a seventeen-year-old girl with a cute but age-appropriate face, green eyes, warm red chin-length hair, and two small brown ribbon bows, one on each side of her head. Preserve her ivory blouse, small brown neck ribbon, brown fitted waist cincher with brass buttons, teal pleated skirt with gold hem trim, opaque black tights, and brown lace-up ankle boots.
+
+Draw Lydia's design anew using the visual language of @image1. Allow the linework, facial rendering, hair highlights, and individual fabric folds to be redrawn. Preserve her recognizable identity, hairstyle, paired ribbons, clothing silhouette, and original color palette.
+
+Keep Lydia's gentle closed-mouth smile and relaxed standing pose. Retain her green eyes and her own facial identity while adapting how the features are drawn. Do not copy the silver hair, purple eyes, witch hat, cape, costume, or accessories from @image1.
+
+Show Lydia alone in a full-body front-facing composition, with both boots and both hair ribbons visible, against a plain light warm-gray background. Use lighting consistent with @image1. No lettering or decorative frame.

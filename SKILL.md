@@ -56,7 +56,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 1. **创作判断**：任务类型、视觉重点、建议工作流，简短说明。
 2. **参考图映射**：逐张写 `@imageN → 用户指定用途 → 必须保留 → 允许改变`。
 3. **PixAI Prompt**：英文、可直接复制、无中文注解。
-4. **Negative Prompt**：仅在该模型/模式支持或确实适用时给出。
+4. **Negative Prompt**：仅在该模型/模式支持或确实适用时给出。遵循[用户默认负面词与交付偏好](references/negative-prompt-defaults.md)，合并默认词和本轮补充词，提供可直接整段替换的完整代码块，不要求用户自行拼接或删除冲突词。
 5. **生成建议**：模型、模式、画幅、分辨率、Seed、LoRA、参考图强度等；不确定的标注“以当前面板为准”。
 6. **下一轮判断指标**：用户回传结果后优先检查什么。
 

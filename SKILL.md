@@ -32,6 +32,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 对已有图片做问题诊断 | [workflows/image-diagnosis.md](workflows/image-diagnosis.md) |
 | 单变量 A/B、复盘、经验沉淀 | [workflows/experiment-and-review.md](workflows/experiment-and-review.md) |
 | 选模型、判断参数是否可用 | [references/model-selection.md](references/model-selection.md) |
+| Haruka v2 标签提示词、LoRA、底图、Offset、Rescale CFG、细节增强/高清 | [references/haruka-v2.md](references/haruka-v2.md) |
 | 写提示词、构图、光线、冲突排查 | [references/prompt-engineering.md](references/prompt-engineering.md) |
 | 参考图、局部重绘、Reference Pro/Edit Pro | [references/reference-and-editing.md](references/reference-and-editing.md) |
 | 画风积木、Recipe、LoRA、Palette、画师串 | [references/style-and-lora.md](references/style-and-lora.md) |
@@ -58,6 +59,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 - 先选模型，再选提示词结构，最后才谈参数。
 - Tsubaki.3 优先按“风格与效果 → 画面概述 → 角色 → 文字 → 版式”组织。
 - SDXL/标签模型优先按“质量/模型标签 → 角色与数量 → 景别/机位 → 动作 → 服装 → 环境 → 光线 → 风格”组织。
+- Haruka v2 使用标签提示词和单张底图，不使用 `@imageN` 多参考语法；需要底图时按面板强度滑杆控制保留程度。
 - 一张图只承诺一个景别和一个机位；多人场景必须命名并分配位置、比例、裁切和焦点。
 - 光线必须写出方向、色温、受光面、阴影或反射结果。
 - 角色必须有具体锚点：发型结构、眼睛状态、服装层次、一个可数配件或标记。

@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.2 - 2026-10-18
+
+### Added
+
+- 新增 `references/haruka-v2.md`，覆盖 Haruka v2 的标签提示词、单张底图、SDXL LoRA、负面提示词、Steps、Sampler、CFG、Offset、Seed、Rescale CFG、面部优化、细节增强和高清处理。
+- 在 `SKILL.md` 和 `references/model-selection.md` 中加入 Haruka v2 路由。
+
+### Clarified
+
+- Haruka v2 不使用 `@image1/@image2` 多参考图语法。
+- 底图有强度滑杆，输出尺寸跟随底图。
+- Offset 官方建议范围 1.5–10，默认截图值 4；高值增加细节但可能降低清晰度和活力，低值更清晰、更多样化。
+- Rescale CFG 默认关闭，官方建议范围 0.0–0.7；较高值帮助纠正过曝或过饱和。
+- 细节增强发生在生成阶段并额外消耗积分；高清是对 Haruka 成品再做的一次处理。比较时一次只开一个。
+
 ## 0.1.1 - 2026-10-18
 
 ### Changed

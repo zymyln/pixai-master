@@ -17,6 +17,10 @@
 | 场景配方、评估、排查、误区 | 第 8–10 节 | `workflows/`、`references/troubleshooting.md` |
 | 版本说明与官方来源 | 第 12–14 节 | `references/source-manual.md`、本文件 |
 
+补充资料：
+
+- `references/haruka-v2.md`：用户在 2026-10-18 确认的 Haruka v2 面板行为，包括底图、Offset、Rescale CFG、细节增强和高清处理。它不是原始手册的一部分，属于用户面板确认后的补充。
+
 ## 可信度
 
 | 等级 | 来源 | 使用方式 |

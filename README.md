@@ -1,4 +1,4 @@
-# PixAI Master 0.1.1
+# PixAI Master 0.1.2
 
 ## 安装位置
 
@@ -63,7 +63,7 @@ python scripts/validate_skill.py
 - 必要文件是否齐全
 - `SKILL.md` 名称和描述
 - `agents/openai.yaml` 元数据
-- `VERSION` 是否为 `0.1.1`
+- `VERSION` 是否为 `0.1.2`
 - 实验 CSV 表头
 - 原始手册校验和
 - Markdown 相对链接
@@ -79,13 +79,19 @@ python scripts/validate_skill.py
 - 新增 `CHANGELOG.md`。
 - 重新生成 v0.1.1 可迁移 ZIP。
 
+## v0.1.2 变化
+
+- 新增 [Haruka v2 基本使用指南](references/haruka-v2.md)。
+- 补充标签提示词、单张底图与强度、SDXL LoRA、Offset、Rescale CFG、细节增强和高清的区别。
+- 明确 Haruka v2 不使用 `@imageN` 多参考语法。
+
 ## 回滚
 
 保留上一版本的完整 ZIP。需要回滚时，删除/移走当前 `pixai-master/`，解压上一版 ZIP，确认 `$pixai-master` 能被发现。
 
 ## 跨电脑迁移
 
-- 使用 `pixai-master-v0.1.1.zip`。
+- 使用 `pixai-master-v0.1.2.zip`。
 - ZIP 内只有一个顶层 `pixai-master/` 文件夹。
 - 所有 Skill 内引用使用相对路径。
 - 不包含账号、令牌、私人图片或绝对机器路径。

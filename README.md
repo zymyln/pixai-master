@@ -1,4 +1,4 @@
-# PixAI Master 0.1.3
+# PixAI Master 0.1.4
 
 ## 安装位置
 
@@ -27,6 +27,12 @@ $pixai-master 诊断这张图为什么不自然，并给下一版提示词。
 - [GITHUB_SYNC_TEST_RESULTS.md](GITHUB_SYNC_TEST_RESULTS.md)：临时仓库中的同步安全测试结果。
 
 当前机器的 `github.com:443` 不稳定，因此生产 remote 使用 `ssh.github.com:443` 的 SSH 别名 `github-pixai`。其他电脑可按 `MULTI_PC_SETUP.md` 选择 HTTPS 或 SSH over 443。
+
+## 整图重绘
+
+- [整图重绘参考](references/whole-image-redraw.md)
+- [整图重绘工作流](workflows/whole-image-redraw.md)
+- 实验记录目录：`experiments/whole-redraw/`
 
 ## 文件职责
 
@@ -63,7 +69,7 @@ python scripts/validate_skill.py
 - 必要文件是否齐全
 - `SKILL.md` 名称和描述
 - `agents/openai.yaml` 元数据
-- `VERSION` 是否为 `0.1.3`
+- `VERSION` 是否为 `0.1.4`
 - 实验 CSV 表头
 - 原始手册校验和
 - Markdown 相对链接
@@ -92,13 +98,20 @@ python scripts/validate_skill.py
 - 将伊蕾娜草原飞行 CG 作为项目记录写入角色档案，不上升为角色通用设定。
 - 增加 Tsubaki.3 回归测试：LoRA 兼容、画师标签、提示词助手语义和未知面板。
 
+## v0.1.4 变化
+
+- 新增 [整图重绘参考](references/whole-image-redraw.md) 和 [整图重绘工作流](workflows/whole-image-redraw.md)。
+- 明确区分 PixAI 画布整图重绘、Tsubaki.3 `@图片` 和 Haruka v2 Img2Img。
+- 保留 `[UI]/[OBS]/[HEURISTIC]/[UNKNOWN]` 证据等级。
+- 新增 `experiments/whole-redraw/` 独立实验记录目录。
+
 ## 回滚
 
 保留上一版本的完整 ZIP。需要回滚时，删除/移走当前 `pixai-master/`，解压上一版 ZIP，确认 `$pixai-master` 能被发现。
 
 ## 跨电脑迁移
 
-- 使用 `pixai-master-v0.1.3.zip`。
+- 使用 `pixai-master-v0.1.4.zip`。
 - ZIP 内只有一个顶层 `pixai-master/` 文件夹。
 - 所有 Skill 内引用使用相对路径。
 - 不包含账号、令牌、私人图片或绝对机器路径。

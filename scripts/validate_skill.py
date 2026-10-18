@@ -36,6 +36,7 @@ REQUIRED_FILES = [
     "references/model-selection.md",
     "references/haruka-v2.md",
     "references/tsubaki3.md",
+    "references/whole-image-redraw.md",
     "references/prompt-engineering.md",
     "references/prompt-expansion.md",
     "references/reference-and-editing.md",
@@ -45,6 +46,7 @@ REQUIRED_FILES = [
     "workflows/character-portrait.md",
     "workflows/expression-edit.md",
     "workflows/reference-image-edit.md",
+    "workflows/whole-image-redraw.md",
     "workflows/image-diagnosis.md",
     "workflows/experiment-and-review.md",
     "characters/_template.md",
@@ -56,6 +58,8 @@ REQUIRED_FILES = [
     "experiments/cases/_case-template.md",
     "experiments/prompts/README.md",
     "experiments/evidence/README.md",
+    "experiments/whole-redraw/README.md",
+    "experiments/whole-redraw/_case-template.md",
     "evals/test-cases.md",
     "evals/rubric.md",
     "evals/test-results.md",
@@ -151,10 +155,10 @@ def check_skill_metadata(errors: list[str]) -> None:
 
 def check_version(errors: list[str]) -> None:
     version = (SKILL_ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "0.1.3":
-        fail(f"VERSION 应为 0.1.3，实际为 {version}", errors)
+    if version != "0.1.4":
+        fail(f"VERSION 应为 0.1.4，实际为 {version}", errors)
     else:
-        ok("VERSION = 0.1.3")
+        ok("VERSION = 0.1.4")
 
 
 def check_experiment_csv(errors: list[str]) -> None:

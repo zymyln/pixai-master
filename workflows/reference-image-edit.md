@@ -4,6 +4,12 @@
 
 用参考图控制角色、服装、表情、姿势、构图或风格，同时把改动范围限制在用户要求内。
 
+入口区分：
+
+- 这里是 Tsubaki.3 `@图片` / Reference Pro / Edit Pro 的参考图流程，可有多图职责。
+- PixAI 画布「整图重绘」是单底图整体重画，不能默认使用 `@imageN`，见 [whole-image-redraw.md](whole-image-redraw.md)。
+- Haruka v2 传统底图/Img2Img 也不使用 `@imageN`，见 [haruka-v2.md](../references/haruka-v2.md)。
+
 ## 第一步：建立参考图职责
 
 编号没有固定含义。用途必须来自用户实际指定。

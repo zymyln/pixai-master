@@ -31,6 +31,7 @@
 - 增加私有 GitHub 仓库双向同步系统，不设置主电脑或只读副电脑。
 - 增加 `scripts/sync_skill.py`、`scripts/save_experiment.py`、`scripts/test_sync_safety.py`。
 - 增加 `MULTI_PC_SETUP.md`、`GITHUB_SYNC.md`、`.gitignore`、GitHub Actions 验证和 PR 模板。
+- 本机使用 `ssh.github.com:443` 和每台电脑独立 SSH key，规避不可达的 `github.com:443`。
 - 实验图片默认不自动上传；提示词、案例和 CSV 可以进入 Git。
 - 核心 Skill 修改使用独立分支和 PR，未经用户批准不合并。
 

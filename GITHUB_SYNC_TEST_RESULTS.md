@@ -36,8 +36,18 @@ ALL_SYNC_SAFETY_TESTS_PASSED
 - 远程 clone 后 `scripts/validate_skill.py` 通过（49 个必要文件）
 - 远程 clone 后 `scripts/test_sync_safety.py` 通过（9/9）
 - GitHub Actions `validate-skill` 通过
+- 生产仓库上的 `sync_skill.py status`、`pull`、`push`、`sync` 无变更路径均通过
+- 本地 `main` 与 `origin/main` 一致，工作区干净
 
 首次 Actions 运行失败的原因：Windows runner 的控制台编码为 cp1252，脚本打印中文时抛 `UnicodeEncodeError`。已通过强制 UTF-8 stdout/stderr 修复；后续运行通过。
+
+## 权限与传输
+
+- GitHub CLI 账号：`zymyln`
+- CLI scopes：`repo`、`workflow`、`read:org`、`gist`
+- 私有仓库：`zymyln/pixai-master`
+- 本机 `github.com:443` 被网络阻断；使用 `ssh.github.com:443` + 独立 SSH Authentication Key
+- Git remote：`git@github-pixai:zymyln/pixai-master.git`
 
 ## 实验保存验证
 

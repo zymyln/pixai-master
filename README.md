@@ -20,9 +20,13 @@ $pixai-master 诊断这张图为什么不自然，并给下一版提示词。
 
 ## GitHub 多电脑同步
 
+私有仓库：`https://github.com/zymyln/pixai-master`
+
 - [MULTI_PC_SETUP.md](MULTI_PC_SETUP.md)：新电脑部署、Skill 路径、备份和目录链接。
 - [GITHUB_SYNC.md](GITHUB_SYNC.md)：status/pull/push/sync、实验保存、分支与 PR 流程。
 - [GITHUB_SYNC_TEST_RESULTS.md](GITHUB_SYNC_TEST_RESULTS.md)：临时仓库中的同步安全测试结果。
+
+当前机器的 `github.com:443` 不稳定，因此生产 remote 使用 `ssh.github.com:443` 的 SSH 别名 `github-pixai`。其他电脑可按 `MULTI_PC_SETUP.md` 选择 HTTPS 或 SSH over 443。
 
 ## 文件职责
 

@@ -27,6 +27,31 @@ TOTAL=9 PASS=9 FAIL=0
 ALL_SYNC_SAFETY_TESTS_PASSED
 ```
 
+## 远程仓库验证
+
+- 私有仓库已创建：`https://github.com/zymyln/pixai-master`
+- 默认分支：`main`
+- `main` 已推送并可被 SSH clone
+- `v0.1.1` 标签已推送
+- 远程 clone 后 `scripts/validate_skill.py` 通过（49 个必要文件）
+- 远程 clone 后 `scripts/test_sync_safety.py` 通过（9/9）
+- GitHub Actions `validate-skill` 通过
+
+首次 Actions 运行失败的原因：Windows runner 的控制台编码为 cp1252，脚本打印中文时抛 `UnicodeEncodeError`。已通过强制 UTF-8 stdout/stderr 修复；后续运行通过。
+
+## 实验保存验证
+
+在一次性本地 clone 中执行 `scripts/save_experiment.py --commit`：
+
+- 生成唯一实验编号
+- 创建案例 Markdown
+- 创建正向/负向提示词文本
+- 追加实验 CSV
+- 只提交本次实验相关文件
+- 输出 `IMAGES_UPLOADED=NO`
+
+该测试数据只存在于临时 clone，没有写入生产仓库。
+
 ## 安全行为
 
 - 没有使用 `git push --force`。
@@ -37,9 +62,8 @@ ALL_SYNC_SAFETY_TESTS_PASSED
 
 ## 未执行
 
-- 尚未在真实 GitHub 私有仓库上执行双电脑并发测试。
+- 尚未在两台实体 Windows 电脑上同时执行并发推送测试；并发与冲突行为已在临时 bare remote 中验证。
 - 尚未在第二台实体 Windows 电脑上验证 Codex Skill 重新加载。
-- GitHub Actions 工作流尚未在远端首次运行。
 
 ## 复现
 

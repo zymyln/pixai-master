@@ -76,8 +76,37 @@ Rename-Item -LiteralPath $skillPath -NewName ("pixai-master.backup-" + (Get-Date
 
 ### 2. 克隆仓库到 Skill 路径
 
+HTTPS 可用时：
+
 ```powershell
 git clone https://github.com/zymyln/pixai-master.git $skillPath
+```
+
+如果本机网络阻断了 `github.com:443`，使用 SSH over 443。每台电脑生成自己的 key，不要共享私钥：
+
+```powershell
+ssh-keygen -t ed25519 -C "pixai-master@<这台电脑名>" -f "$env:USERPROFILE\.ssh\pixai_master_ed25519" -N ""
+Get-Content "$env:USERPROFILE\.ssh\pixai_master_ed25519.pub"
+```
+
+把公钥添加到 `https://github.com/settings/keys`，Key type 选择 **Authentication Key**。
+
+在 `$env:USERPROFILE\.ssh\config` 中添加：
+
+```text
+Host github-pixai
+    HostName ssh.github.com
+    Port 443
+    User git
+    IdentityFile ~/.ssh/pixai_master_ed25519
+    IdentitiesOnly yes
+```
+
+然后：
+
+```powershell
+ssh -T git@github-pixai
+git clone git@github-pixai:zymyln/pixai-master.git $skillPath
 ```
 
 如果 GitHub 用户名或仓库名发生变化，以实际私有仓库地址为准。
@@ -166,5 +195,6 @@ git -C $skillPath switch main
 ## 注意
 
 - 不要提交 GitHub token、密码、私钥、`.env` 或浏览器凭据。
+- 每台电脑使用自己的 SSH key；私钥不进入 Git，也不在电脑之间复制。
 - 图片默认不上传；只记录相对路径或外部证据位置。
 - 如果 Codex 仍加载旧 Skill，检查是否还有第二份同名目录，或新开一轮对话。

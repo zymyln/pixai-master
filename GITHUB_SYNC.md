@@ -38,6 +38,17 @@ python scripts/sync_skill.py sync
 - 只在本地领先且远程没有新提交时推送
 - 不使用 `--force`
 
+## 远程传输
+
+如果本机 `github.com:443` 可达，可以继续使用 HTTPS remote。  
+如果 HTTPS 超时但 `ssh.github.com:443` 可达，使用每台电脑独立的 SSH key，并把 remote 设置为：
+
+```text
+git@github-pixai:zymyln/pixai-master.git
+```
+
+SSH 配置样例和完整部署步骤见 `MULTI_PC_SETUP.md`。不要在不同电脑之间复制私钥。
+
 ### sync
 
 依次执行 `status -> pull -> push`。任何一步失败都会停止。

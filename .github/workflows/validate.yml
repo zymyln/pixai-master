@@ -1,0 +1,30 @@
+name: validate-skill
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate skill package
+        shell: pwsh
+        run: python scripts/validate_skill.py
+
+      - name: Test sync safety
+        shell: pwsh
+        run: python scripts/test_sync_safety.py

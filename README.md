@@ -1,0 +1,96 @@
+# PixAI Master 0.1.1
+
+## 安装位置
+
+把 `pixai-master/` 整个文件夹复制到该机器实际的 Codex skills 目录，例如 `$CODEX_HOME/skills/pixai-master`。不要只复制 `SKILL.md`。
+
+## 调用
+
+```text
+$pixai-master 画一个伊蕾娜黄昏 RPG 剧情 CG，竖版，忧伤但不夸张。
+```
+
+```text
+$pixai-master 只修改这张图的眼睛，放大并增强紫色虹膜高光，其他内容不要变。
+```
+
+```text
+$pixai-master 诊断这张图为什么不自然，并给下一版提示词。
+```
+
+## GitHub 多电脑同步
+
+- [MULTI_PC_SETUP.md](MULTI_PC_SETUP.md)：新电脑部署、Skill 路径、备份和目录链接。
+- [GITHUB_SYNC.md](GITHUB_SYNC.md)：status/pull/push/sync、实验保存、分支与 PR 流程。
+- [GITHUB_SYNC_TEST_RESULTS.md](GITHUB_SYNC_TEST_RESULTS.md)：临时仓库中的同步安全测试结果。
+
+## 文件职责
+
+- `SKILL.md`：唯一的任务路由和输出协议。
+- `CHANGELOG.md`：版本变化记录。
+- `references/`：模型、提示词、风格、参考编辑、排错和原始手册。
+- `workflows/`：RPG CG、立绘、表情、参考图、诊断、实验流程。
+- `characters/`：角色档案模板与伊蕾娜/妮诺草案。
+- `experiments/`：实验 CSV、案例模板和经验晋升规则。
+- `evals/`：固定测试用例、评分标准和测试结果。
+- `assets/`：交付模板和提示词记录卡。
+- `scripts/validate_skill.py`：静态验证脚本。
+- `scripts/sync_skill.py`：冲突安全的双向同步。
+- `scripts/save_experiment.py`：创建实验编号、CSV、案例和提示词记录。
+- `scripts/test_sync_safety.py`：临时仓库同步安全测试。
+
+## 更新
+
+1. 先备份当前 `pixai-master/`。
+2. 用新版本覆盖同名文件。
+3. 保留 `experiments/`、`characters/` 中用户自己的记录。
+4. 更新 `VERSION`。
+5. 运行 skill 结构校验。
+6. 重新运行 `evals/test-cases.md` 的代表性用例。
+
+## 静态验证
+
+```text
+python scripts/validate_skill.py
+```
+
+脚本会检查：
+
+- 必要文件是否齐全
+- `SKILL.md` 名称和描述
+- `agents/openai.yaml` 元数据
+- `VERSION` 是否为 `0.1.1`
+- 实验 CSV 表头
+- 原始手册校验和
+- Markdown 相对链接
+- 是否出现机器专属绝对路径
+- 参考图用途是否为动态规则
+
+## v0.1.1 变化
+
+- `@image1/@image2/@image3` 改为动态职责，必须由用户指定，不再固定分配。
+- RPG CG 不再默认黄昏、夜景或浅景深；光线、时段、镜头和景深由剧情目标决定。
+- 角色档案增加模型、模式、提示词版本、项目状态、动态参考图索引和关联实验案例。
+- 新增 `scripts/validate_skill.py` 静态验证脚本。
+- 新增 `CHANGELOG.md`。
+- 重新生成 v0.1.1 可迁移 ZIP。
+
+## 回滚
+
+保留上一版本的完整 ZIP。需要回滚时，删除/移走当前 `pixai-master/`，解压上一版 ZIP，确认 `$pixai-master` 能被发现。
+
+## 跨电脑迁移
+
+- 使用 `pixai-master-v0.1.1.zip`。
+- ZIP 内只有一个顶层 `pixai-master/` 文件夹。
+- 所有 Skill 内引用使用相对路径。
+- 不包含账号、令牌、私人图片或绝对机器路径。
+- 角色参考图、生成图和大型素材单独存放，按相对路径记录。
+
+## 已知限制
+
+- 未接入 PixAI 网站自动操作。
+- 未调用未验证的 PixAI API。
+- v0.1.1 的 TC-01、TC-02、TC-04 独立会话测试未执行：当前环境的子会话没有收到测试任务载荷，相关文件已标记“未执行”。
+- 真实出图效果仍需用户实际 PixAI 结果验证；文本测试不等同于视觉成功。
+- 伊蕾娜与妮诺档案是草案，未确认信息保留“待确认”。

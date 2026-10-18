@@ -1,0 +1,1 @@
+id,date,project,task,model,mode,aspect_ratio,resolution,seed,positive_prompt_path,negative_prompt_path,reference_images,reference_strength,lora_and_weights,changed_variable,objective,observed_result,user_feedback,scores,status,evidence_paths,skill_version

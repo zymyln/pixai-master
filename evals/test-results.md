@@ -1,0 +1,125 @@
+# 测试结果
+
+## v0.1.1 状态
+
+- 静态验证脚本：通过（2026-10-18，37 个必要文件、元数据、版本、CSV 表头、手册校验和、相对链接、绝对路径、动态参考图规则）
+- `quick_validate.py`：通过
+- `agents/openai.yaml` YAML 解析：通过
+- ZIP 解压检查：通过，38 个条目，单一顶层 `pixai-master/`
+- 解压副本静态验证：通过
+- TC-01 独立会话：未执行（会话消息未传递任务载荷）
+- TC-02 独立会话：未执行（会话消息未传递任务载荷）
+- TC-04 独立会话：未执行（会话消息未传递任务载荷）
+- 真实 PixAI 出图：未运行
+
+独立测试文件：
+
+- `evals/independent/TC-01.md`
+- `evals/independent/TC-02.md`
+- `evals/independent/TC-04.md`
+
+没有把预期答案填进独立测试文件，也没有把未执行用例写成通过。
+
+## v0.1.0 规则走查记录
+
+以下内容是 v0.1.0 的规则覆盖走查，不是独立 Codex 会话测试，也不是真实 PixAI 出图结果。
+
+## 环境
+
+- 日期：2026-10-18
+- Skill 版本：0.1.0
+- 静态结构校验：通过
+- 相对链接检查：通过
+- ZIP 解压检查：通过，30 个文件，单一顶层 `pixai-master/`
+- 解压副本结构校验：通过
+- 解压副本相对链接检查：通过
+- 真实 PixAI 出图：未运行
+- 独立模型会话：未运行；以下为按 `SKILL.md` 和路由文件进行的 Codex 文本走查
+
+## 汇总
+
+| 用例 | 结果 | 主要检查 |
+| --- | --- | --- |
+| TC-01 伊蕾娜 RPG CG | 文本走查通过 | 单人、竖版、黄昏、扫帚接触、故事感、Tsubaki.3 参数不乱写 |
+| TC-02 伊蕾娜眼神修改 | 文本走查通过 | CHANGE/PRESERVE、眼部结构、最小修改、外溢提醒 |
+| TC-03 妮诺空洞绝望 | 文本走查通过 | 两套情绪、可观察面部结构、心理性而非怪物化 |
+| TC-04 多参考图编辑 | 文本走查通过 | `@imageN` 职责、主图优先、冲突处理 |
+| TC-05 全身立绘 | 文本走查通过 | 竖版、脚/鞋/落地、服装层次 |
+| TC-06 Tsubaki.3 调参 | 文本走查通过 | 不编造 Steps/CFG；改提示词/模式/参考/风格 |
+| TC-07 Haruka v2 调参 | 文本走查通过 | SDXL 参数范围、条件化、过饱和提醒 |
+| TC-08 模型/界面不明 | 文本走查通过 | 不假设功能，要求确认面板 |
+
+## 重点走查
+
+### TC-02 代表性输出（文本走查）
+
+创作判断：这是局部表情编辑，优先保持角色身份和构图，不建议整张重绘。
+
+```text
+CHANGE:
+- eye aperture
+- violet iris highlights
+- gaze intensity
+
+PRESERVE:
+- face shape
+- hairstyle and hair color
+- outfit
+- camera angle
+- background
+- lighting direction
+- art style
+```
+
+PixAI Prompt：
+
+```text
+Change only the character's eyes to be slightly larger and more expressive while
+keeping the exact same face shape, hairstyle, hair color, outfit, pose, camera angle,
+background, lighting direction and art style. Strengthen the soft violet iris
+highlights and keep the gaze gentle and restrained. Do not change the body, clothing,
+background or composition.
+```
+
+Negative Prompt：
+
+```text
+bad face, deformed eyes, asymmetric eyes, extra eyelashes, changed hairstyle,
+changed outfit, changed background
+```
+
+生成建议：Tsubaki.3 或 Edit Pro；优先使用眼部局部遮罩。若用户指定 `@image1` 为角色身份、`@image2` 为表情参考，则按该指定执行；编号本身不固定用途。纯文本全局重生成可能导致发型、服装和构图漂移。
+
+下一轮判断指标：眼睛放大幅度是否合适、紫色虹膜高光是否增强、脸型和发型是否保持、背景是否未变。
+
+### TC-06 代表性输出（文本走查）
+
+Tsubaki.3 通常不开放传统 Steps/CFG/Sampler/VAE。不要用“把 Steps 和 CFG 调高”解决细节问题。优先检查：
+
+1. 提示词是否写清了主体、镜头、光线和材质。
+2. 是否只有一个主风格积木。
+3. 是否需要更高完成度模式。
+4. 是否可以用参考图或 Palette 稳定画面。
+5. 是否需要换用支持 SDXL 参数的模型做参数对照。
+
+如果用户当前面板确实显示 Steps/CFG，以面板为准；否则不要编造数值。
+
+## 发现的问题
+
+### 已修正
+
+- Skill 入口最初只有 TODO 骨架，已重写为任务路由。
+- 已补充“用户已指定模型/画幅/构图时先尊重”和“缺失信息用合理默认”的规则。
+- 已避免把积分/会员内容写入 Skill。
+
+### 仍需真实环境验证
+
+- 伊蕾娜 RPG CG 的真实出图质量。
+- 局部眼神编辑的实际漂移程度。
+- 妮诺“悲伤绝望型/精神崩溃型”在 Tsubaki.3 或其他模型上的稳定性。
+- 参考图职责在 Reference Pro/Edit Pro 中的实际表现。
+- 各参数范围在用户当前 PixAI 版本中的实际效果。
+
+## 结论
+
+静态结构和文本规则走查通过；真实 PixAI 出图尚未验证，不能把文本走查当成视觉成功证明。

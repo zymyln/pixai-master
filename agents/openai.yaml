@@ -1,0 +1,4 @@
+interface:
+  display_name: "PixAI Master"
+  short_description: "RPG CG、立绘、表情与 PixAI 提示词工作流"
+  default_prompt: "使用 $pixai-master 为我的 PixAI 创作任务设计提示词、参数和工作流。"

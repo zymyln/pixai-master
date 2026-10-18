@@ -1,0 +1,55 @@
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.key
+*.token
+*.secret
+*credential*
+*credentials*
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+
+# Python caches and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs, temp files and local sync state
+*.log
+*.tmp
+*.bak
+*.orig
+.sync/
+
+# Images and large media: record paths/metadata, do not auto-upload
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.bmp
+*.tif
+*.tiff
+*.psd
+*.clip
+*.mp4
+*.mov
+*.webm
+
+# Archives
+*.zip
+*.7z
+
+# Local evidence is opt-in and normally stays outside Git
+experiments/evidence/*
+!experiments/evidence/README.md

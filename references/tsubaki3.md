@@ -1,0 +1,229 @@
+# Tsubaki.3 使用指南
+
+本文把 Tsubaki.3 的已知规则、当前面板事实和项目实验方案分开记录。证据标记：
+
+- `[S]`：既有 Skill/资料已经写明。
+- `[U]`：用户在 2026-10-18 提供的当前 PixAI 面板截图可见。
+- `[H]`：工作假设或待验证测试建议。
+- `[V]`：多次实验或明确用户确认后可晋升的已验证规则。
+
+面板与版本变化时，以当前界面为准，并在实验记录中写明日期、模型名称和模式。
+
+## 一、模型边界
+
+Tsubaki.3 与 Haruka v2/SDXL 不是同一套参数逻辑：
+
+| 项目 | Tsubaki.3 | Haruka v2 / SDXL |
+| --- | --- | --- |
+| 提示词 | 自然语言、标签或混合 | 通常标签更直接 |
+| Steps / CFG / Sampler / VAE | 一般不对用户开放；以面板为准 | 常用可调参数 |
+| Seed | 支持；当前截图可见入口 | 支持 |
+| LoRA | 必须检查当前模型兼容列表 | SDXL LoRA 生态 |
+| 参考图 | 通过 `@` 引用参与生成或编辑 | 单张底图 + 强度滑杆 |
+
+不要向 Tsubaki.3 推荐 `Euler a`、`Steps=32`、`CFG=5` 等 SDXL 参数，除非当前面板实际显示这些设置。
+
+### Flash 与其他版本
+
+当前截图不能量化 Flash 与非 Flash 在成本、质量、速度、画师标签响应和功能上的差异。需要比较时，记录实际模型名称、可用功能、同条件提示词和结果；不要把一次体验写成通用规格。`[H]`
+
+## 二、当前面板事实
+
+以下是 2026-10-18 用户截图可见的项目，不是永久通用配置。`[U]`
+
+| 项目 | 当前所见 | 使用建议 |
+| --- | --- | --- |
+| 提示词助手 | 说明为“仅翻译你的提示词，不会进行额外改写或优化”；当前关闭 | 英文提示词先关闭；不要声称它会自动润色 |
+| 品质标签 | 独立开关；当前关闭 | 基线先关闭；后续单独 A/B |
+| 自动补全 | 独立开关；当前关闭 | 需要稳定输入时关闭 |
+| Recipe | 有推荐 Recipe 和“查看全部” | 基线先不用；一次只测一个 |
+| LoRA | 上限显示 `0/5` | “最多 5 个”不等于适合叠满 5 个 |
+| LoRA 兼容列表 | `Pony XL - Elaina`、`Detailed anime style - SDXL pony` 显示为与当前模型不兼容 | 不得推荐给当前 Tsubaki 设置 |
+| 生成张数 | 单张 / 多张 x4 | 单变量测试先用单张 |
+| 宽高比 | 5:3、1:1、16:9、4:3 等 | 横版风景 CG 可用 16:9 |
+| 16:9 分辨率 | M 1280×720；L 1632×912；XL 1888×1056 | 构图初测用 M，定稿再考虑 L/XL |
+| 图片引用 | 上传区提示可用 `@` 提及参考图 | 使用界面实际生成的 `@imageN` |
+| 高级设置 | 截图只见 `Seed` 标题，其他未展开 | 不猜测负向提示词、强度滑杆或 HiRes |
+
+未在截图中确认的 Tsubaki.3 负向提示词、参考图强度、HiRes、面部修复等入口，不要写成固定功能。`[U]`
+
+## 三、提示词格式
+
+Tsubaki.3 接受三种格式：
+
+### 标签式
+
+```text
+elaina (majo no tabitabi), 1girl, solo, silver hair, purple eyes, witch hat, riding a broom, blue sky, vast grassland
+```
+
+### 自然语言式
+
+```text
+Elaina from Wandering Witch is sitting sideways on a flying broom above an expansive green valley on a sunny summer day. Her silver hair and purple cloak flow gently in the breeze as she looks toward the distant mountains.
+```
+
+### 混合式
+
+```text
+elaina (majo no tabitabi), 1girl, solo, silver hair, purple eyes, witch hat, purple cloak, white blouse, yellow ribbon.
+
+Elaina sits sideways on her broom several meters above the rolling green meadows. She looks toward the horizon with a gentle smile. The wide 16:9 landscape shows the valley, distant mountains, white cumulus clouds, and bright summer sunlight.
+```
+
+项目策略：需要角色识别时，可先用“身份标签 + 姿势/构图自然语言”的混合式，再测试纯自然语言和纯标签。不要把某一种格式写成 Tsubaki.3 唯一正确写法。`[H]`
+
+## 四、提示词组织
+
+官方精确顺序：
+
+```text
+Style and effects -> Content summary -> Character description -> Text design -> Layout
+```
+
+无文字剧情 CG 也可以用：
+
+```text
+[整体画风、光影]
+[一句话说明场景与目的]
+[角色身份、外观、服装]
+[姿态、视线、手脚、与道具的接触关系]
+[前景、中景、背景和主体占比]
+[氛围与必要的约束]
+```
+
+重点是可见空间关系，而不是抽象形容词：
+
+- `Elaina sitting sideways on a flying broom`
+- `looking toward the distant horizon`
+- `full body, wide landscape composition`
+- `green meadow beneath her`
+- `rolling hills and a winding path`
+- `layered distant mountains beneath a blue sky`
+- `her feet clearly suspended above the grass`
+
+### 镜头词要克制
+
+本项目在 Haruka 阶段多次使用 `side tracking shot`、`camera follows her`、`viewfinder` 等词，出现人物转向观众、异常动作或摄影 UI 叠层的风险。迁移到 Tsubaki.3 时，先测试更直接的 `side view`、`profile`、`wide landscape composition`，不要默认照搬过度电影化的拍摄词。`[H]`
+
+## 五、参考图与 `@图片`
+
+- 当前截图明确支持图片上传和 `@` 提及参考图。`[U]`
+- 每张图的职责由用户指定，编号没有固定含义。
+- 参考图是条件，不是像素级复制或刚性构图锁定。
+- 当前截图没有证明 Tsubaki.3 有 Haruka 式强度滑杆；不要把 SDXL 的 Strength 数值直接套用。`[U]`
+
+参考图编辑先写：
+
+```text
+Use @image1 as the composition reference.
+
+PRESERVE:
+- the character's sideways sitting pose on the broom
+- approximate scale and position in the frame
+- grassland, valley, distant mountains, open sky
+
+CHANGE:
+- refine linework, shading and illustration finish
+- make the light softer and more delicate
+
+Do not add new characters or change the broom-riding action.
+```
+
+需要强局部约束时，检查当前模式是否提供遮罩或编辑工具；不要假设纯文本能锁住像素。
+
+## 六、画风工具
+
+### Recipe
+
+- 基线先关闭。
+- A/B 时固定提示词、模型、画幅和其他功能，只换一个 Recipe。
+- 不凭缩略图承诺它一定适合目标画风。
+
+### 画师标签
+
+语法：
+
+```text
+artist: yoneyama mai
+```
+
+规则：
+
+- `artist:` 后留空格。
+- 格式支持不等于能识别任意画师。
+- 先测一个画师，再讨论组合。
+- 有效拼写、别名、模型版本和观察结果要写入实验记录。
+
+《魔女之旅》目标插画师为 **あずーる（Azure）**。`artist: azure`、`artist: azuru` 等只是候选拼写，当前资料没有验证哪个有效。`[H]`
+
+### LoRA
+
+- 只使用当前 Tsubaki 模型兼容列表中的 LoRA。
+- 当前截图中的 `Pony XL - Elaina` 和 `Detailed anime style - SDXL pony` 与所选 Tsubaki 不兼容，不得推荐加载。`[U]`
+- 通用“0.7 起调”不能覆盖具体 LoRA 模型卡；优先遵循作者推荐值和触发词。
+- 不同时测试多个 LoRA、Recipe、画师标签和参考图。
+
+### Palette
+
+当前截图没有展示 Palette 入口。`[U]` 使用前先确认当前模式是否提供。Palette 不能替代光线、材质和阴影描述。
+
+## 七、推荐实验顺序
+
+1. **原生基准**：无 LoRA、Recipe、品质标签、自动补全；英文提示词关闭翻译助手。记录模型全名、模式、16:9 M、Seed（如可获取）。
+2. **画师标签 A/B**：只新增一个候选画师标签；比较脸型、发丝、线稿、设色、笔触和背景层次。
+3. **Recipe A/B**：只换一个 Recipe；同时观察构图是否退化。
+4. **兼容 LoRA**：从裸模型基准开始，只加一个兼容 LoRA，记录触发词和权重。
+5. **参考图**：明确 `@imageN` 职责、PRESERVE 和 CHANGE。
+6. **品质/分辨率**：风格和构图正确后，再测品质标签开关和 M/L/XL。
+
+每轮只改一个主要变量。Seed 在模型、模式、参考图或提示词改变后不保证同一结果。
+
+## 八、伊蕾娜草原飞行 CG 项目记录
+
+这是项目专用资料，不是角色通用设定。`[H]`
+
+- 目标：晴朗白天，横版草原飞行剧情 CG。
+- 画面：伊蕾娜自然侧坐在飞行扫帚上，双脚悬空，银发与紫色披风随风飘动，看向前方；蓝天、积云、草原、远山。
+- 已选构图：Haruka v2 的 V4.2 左下图，用户认可其骑乘姿态和风景层次。
+- Haruka V5.0–V5.3 实验：提高重绘强度、更换/关闭 SDXL LoRA 后，未出现用户期望的明显画风转变。这是本项目条件下的观察，不代表所有图生图无效。
+- Tsubaki.3 第一轮提示词尚未验证。不要在未生成前把它写成稳定配方。
+- Azure 画师标签候选未验证。
+
+Tsubaki.3 第一轮待验证模板：
+
+```text
+elaina (majo no tabitabi), 1girl, solo, silver hair, purple eyes, witch hat, purple cloak, white blouse, yellow ribbon.
+
+A beautiful anime illustration of Elaina peacefully flying several meters above a vast green grassland on her broomstick. She sits sideways on the broom in midair, with her legs naturally hanging down, looking ahead toward the distant horizon and wearing a gentle smile. Her long silver hair and purple cloak flow in the breeze.
+
+Wide 16:9 landscape composition, a balanced view of the character and the expansive countryside, rolling green meadows beneath her, distant layered mountains, a vivid blue summer sky, large soft white clouds, bright daylight, and a peaceful sense of freedom and adventure.
+```
+
+如果使用 Haruka 的 V4.2 左下图作为参考，必须先让用户指定 `@imageN` 的用途，再写 PRESERVE 和 CHANGE。不要默认 `@image1` 是构图图。
+
+## 九、常见错误
+
+| 错误 | 纠正 |
+| --- | --- |
+| 给 Tsubaki.3 推荐 Euler a、Steps、CFG | 先检查面板；通常改为模式、文本、参考图和画风工具 |
+| 把 Pony XL 或 SDXL Pony LoRA 加到 Tsubaki | 当前截图判为不兼容；只选兼容列表中的 LoRA |
+| 认为 `artist:` 语法支持就等于 Azure 已识别 | 一次只测一个候选拼写，记录结果 |
+| 同时加 Recipe、LoRA、画师标签和参考图 | 无法归因；按实验顺序逐层加 |
+| 默认 `@image1` 是角色参考 | 编号没有固定职责，以用户指定为准 |
+| 把参考图当作像素级锁构图 | 需要强局部控制时用遮罩/编辑工具，并说明能力边界 |
+| 认为提示词助手会自动优化英文 | 当前截图说明它只翻译；英文精确实验先关闭 |
+| 把更锐利等同于更接近目标画师 | 画风、细节、人设分开评分 |
+
+## 十、待验证
+
+- Tsubaki.3 Flash 与其他版本的实际差异。
+- 高级设置展开后的完整项目、Seed 随机机制。
+- 各模式是否提供负向提示词、参考图强度、面部修复、HiRes。
+- 品质标签的具体选项和增益。
+- Color Palette 当前入口。
+- Azure 的有效标签拼写。
+- 参考图对构图和画风的实际约束程度、支持数量。
+- 兼容 Tsubaki LoRA 的模型卡、推荐权重和触发词。
+- Recipe 与画师标签的叠加结果。
+- M/L/XL 在本项目中的质量、速度和画风差异。

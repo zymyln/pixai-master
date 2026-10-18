@@ -137,6 +137,8 @@ LoRA 用来补模型缺的角色、风格、服装、姿势或概念。
 7. 两个角色 LoRA 容易混脸，不建议。
 8. 架构必须匹配；SDXL LoRA 不能用于 DiT/Tsubaki。
 
+Tsubaki.3 当前面板会把不兼容 LoRA 放入“不相容”区域。用户截图中 `Pony XL - Elaina` 和 `Detailed anime style - SDXL pony` 即属于不可用于当前 Tsubaki 设置的示例。只推荐兼容列表中的 LoRA。`[U]`
+
 排查顺序：
 
 ```text
@@ -164,6 +166,7 @@ artist: 92M, artist: yoneyama mai, artist: mika pikazo, artist: nanoka-san
 - 一位定基调，两三位混合风格。
 - 一次只换一位画师或一个权重。
 - 不同模型效果差异很大，不保证跨平台复刻。
+- 语法支持不等于模型能识别某个画师；候选拼写要单独测试并记录，不能把一次无效写成“Tsubaki 不支持该画师”。
 
 NAI 转换常用：
 

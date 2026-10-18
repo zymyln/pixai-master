@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.1.3 - 2026-10-18
+
+### Added
+
+- 新增 `references/tsubaki3.md`，整合 Tsubaki.3 提示词格式、当前面板事实、LoRA 兼容性、画师标签、参考图职责和实验顺序。
+- 在 `SKILL.md`、`references/model-selection.md`、`references/style-and-lora.md` 和 `references/reference-and-editing.md` 中加入 Tsubaki.3 路由与边界。
+- 在 `characters/elaina.md` 中加入伊蕾娜草原飞行 CG 的项目记录和待验证提示词版本。
+- 增加 Tsubaki.3 的 LoRA 兼容性、画师标签、提示词助手和未知面板回归用例。
+
+### Clarified
+
+- Tsubaki.3 支持自然语言、标签和混合提示词，不强制单一格式。
+- 当前截图中的 `Pony XL - Elaina` 和 `Detailed anime style - SDXL pony` 与所选 Tsubaki 设置不兼容，不得推荐。
+- 提示词助手当前只翻译，不自动改写或优化。
+- `artist:` 语法支持不代表模型能识别某个画师；Azure 拼写仍是待验证项。
+- 未确认的负向提示词、参考图强度、HiRes 或面部修复入口不得猜测。
+- 伊蕾娜草原飞行 CG 的项目经验只写入角色项目状态，不视为角色通用设定。
+
 ## 0.1.2 - 2026-10-18
 
 ### Added

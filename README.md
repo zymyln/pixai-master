@@ -1,4 +1,4 @@
-# PixAI Master 0.1.2
+# PixAI Master 0.1.3
 
 ## 安装位置
 
@@ -63,7 +63,7 @@ python scripts/validate_skill.py
 - 必要文件是否齐全
 - `SKILL.md` 名称和描述
 - `agents/openai.yaml` 元数据
-- `VERSION` 是否为 `0.1.2`
+- `VERSION` 是否为 `0.1.3`
 - 实验 CSV 表头
 - 原始手册校验和
 - Markdown 相对链接
@@ -85,13 +85,20 @@ python scripts/validate_skill.py
 - 补充标签提示词、单张底图与强度、SDXL LoRA、Offset、Rescale CFG、细节增强和高清的区别。
 - 明确 Haruka v2 不使用 `@imageN` 多参考语法。
 
+## v0.1.3 变化
+
+- 新增 [Tsubaki.3 使用指南](references/tsubaki3.md)。
+- 补充提示词格式、当前面板边界、LoRA 兼容性、画师标签、`@图片` 引用和实验顺序。
+- 将伊蕾娜草原飞行 CG 作为项目记录写入角色档案，不上升为角色通用设定。
+- 增加 Tsubaki.3 回归测试：LoRA 兼容、画师标签、提示词助手语义和未知面板。
+
 ## 回滚
 
 保留上一版本的完整 ZIP。需要回滚时，删除/移走当前 `pixai-master/`，解压上一版 ZIP，确认 `$pixai-master` 能被发现。
 
 ## 跨电脑迁移
 
-- 使用 `pixai-master-v0.1.2.zip`。
+- 使用 `pixai-master-v0.1.3.zip`。
 - ZIP 内只有一个顶层 `pixai-master/` 文件夹。
 - 所有 Skill 内引用使用相对路径。
 - 不包含账号、令牌、私人图片或绝对机器路径。

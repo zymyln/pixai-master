@@ -32,6 +32,7 @@ Prompt history path: 待建立
 | Prompt 版本 | 日期 | 用途 | 文件/记录 | 状态 |
 | --- | --- | --- | --- | --- |
 | PV-000 | 2026-10-18 | 角色档案初始化 | 本文件 | draft / not tested |
+| PV-001 | 2026-10-18 | Tsubaki.3 草原飞行 CG 第一轮模板 | `references/tsubaki3.md` | draft / not tested |
 
 ## 待确认的视觉信息
 
@@ -71,12 +72,12 @@ Body proportions / silhouette: 待确认
 ## 项目状态
 
 ```text
-Current project: 伊蕾娜高完成度 RPG 剧情 CG / 角色立绘学习
-Project stage: 角色档案与提示词框架建立
+Current project: 伊蕾娜高完成度 RPG 剧情 CG / 草原飞行 CG / 角色立绘学习
+Project stage: 角色档案与 Tsubaki.3 草原飞行 CG 第一轮实验准备
 Current target look: 紫色眼睛光泽、精致侧脸、克制情绪、电影感叙事
 Current reference set: 待用户提供
 Known successful prompts: 暂无已验证配方
-Known failures / limitations: 真实出图未验证；具体服装和配饰待参考图确认
+Known failures / limitations: 真实出图未验证；具体服装和配饰待参考图确认；Haruka V5.0–5.3 在本项目中未出现用户期望的明显画风转变，属于局部项目观察
 ```
 
 ## RPG CG 方向
@@ -87,11 +88,21 @@ Known failures / limitations: 真实出图未验证；具体服装和配饰待�
 - 忧伤要克制，靠眼神、嘴角、姿态和光线表达。
 - 只在用户要求时使用“心理性绝望”或更强情绪；不要默认把伊蕾娜做成恐怖化角色。
 
+## Tsubaki.3 草原飞行 CG 项目记录
+
+- 目标：晴朗白天、横版草原飞行剧情 CG。
+- 构图：伊蕾娜侧坐在飞行扫帚上，双脚悬空，银发与紫色披风随风飘动，看向前方；蓝天、积云、草原、远山。
+- 已选历史构图：Haruka v2 的 V4.2 左下图，用户认可骑乘姿态和风景层次。
+- Haruka V5.0–V5.3 的局部实验没有达到用户期望的明显画风转变；这只是本项目条件下的观察，不是通用结论。
+- Tsubaki.3 第一轮模板见 [tsubaki3.md](../references/tsubaki3.md)，尚未经过真实出图验证。
+- Azure 画师标签候选拼写未验证；不得把 `artist: azure` 或 `artist: azuru` 写成已确认有效。
+- 若使用 V4.2 构图图，必须先让用户指定 `@imageN` 的职责，再写 PRESERVE 和 CHANGE。
+
 ## 关联实验案例
 
 | 实验 ID | 案例文件 | 目标 | 状态 | 结论可信等级 |
 | --- | --- | --- | --- | --- |
-|  | 待建立 |  |  | hypothesis |
+| 待建立 |  | Tsubaki.3 草原飞行基准 | 待建立 | hypothesis |
 
 ## 未验证假设
 

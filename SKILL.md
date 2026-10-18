@@ -16,6 +16,8 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 - `@image1`、`@image2`、`@image3` 的用途必须由用户实际指定；不得固定为“角色/表情/姿势”。用户未指定时先确认或明确写出假设，不能擅自分配。
 - 不编造 PixAI 功能、模型支持项、参数、Seed、LoRA 效果或真实出图结果。
 - 不把 Tsubaki.2/Tsubaki.3 不开放的传统 Steps/CFG/Sampler/VAE 当成可用参数。
+- Tsubaki.3 的提示词助手当前只翻译，不自动改写或优化；不要把它说成提示词润色器。
+- Tsubaki.3 的 LoRA 必须检查兼容列表；不兼容的 Pony XL / SDXL LoRA 不得推荐给当前设置。
 - 账号、积分、会员和价格不是本技能的工作范围，除非用户明确要求。
 - 不声称已直接操作 PixAI 网站或调用未验证的 API。真实出图验证必须由用户提供结果或明确另行授权。
 - 用户已明确模型、画幅、构图或参数时，先尊重已有要求；只有发现明显冲突时才提出修正。
@@ -33,6 +35,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 单变量 A/B、复盘、经验沉淀 | [workflows/experiment-and-review.md](workflows/experiment-and-review.md) |
 | 选模型、判断参数是否可用 | [references/model-selection.md](references/model-selection.md) |
 | Haruka v2 标签提示词、LoRA、底图、Offset、Rescale CFG、细节增强/高清 | [references/haruka-v2.md](references/haruka-v2.md) |
+| Tsubaki.3 提示词格式、面板边界、Recipe/LoRA、参考图与实验顺序 | [references/tsubaki3.md](references/tsubaki3.md) |
 | 写提示词、构图、光线、冲突排查 | [references/prompt-engineering.md](references/prompt-engineering.md) |
 | 参考图、局部重绘、Reference Pro/Edit Pro | [references/reference-and-editing.md](references/reference-and-editing.md) |
 | 画风积木、Recipe、LoRA、Palette、画师串 | [references/style-and-lora.md](references/style-and-lora.md) |

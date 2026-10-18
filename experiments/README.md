@@ -8,6 +8,8 @@
 4. 只有重复验证且用户确认后，才把经验写入 `lessons-learned.md`。
 5. 失败案例保留，不删除。
 
+整图重绘实验单独放在 `experiments/whole-redraw/`，不要与 Tsubaki.3 `@图片` 或 Haruka Img2Img 混记。
+
 ## 路径
 
 - 提示词和图片使用相对路径。

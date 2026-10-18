@@ -21,6 +21,7 @@
 
 - `references/haruka-v2.md`：用户在 2026-10-18 确认的 Haruka v2 面板行为，包括底图、Offset、Rescale CFG、细节增强和高清处理。它不是原始手册的一部分，属于用户面板确认后的补充。
 - `references/tsubaki3.md`：基于 2026-10-18 用户面板截图和项目经验整理的 Tsubaki.3 指南。使用 `[S]/[U]/[H]/[V]` 标记区分资料、界面事实、工作假设和已验证经验；未验证项不得当成平台规格。
+- `references/whole-image-redraw.md`：用户提供的《PixAI 整图重绘 Skill 使用指南 v1.0》，保留 `[UI]/[OBS]/[HEURISTIC]/[UNKNOWN]` 证据等级。整图重绘不与其他参考图入口混用。
 
 ## 可信度
 

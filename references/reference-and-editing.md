@@ -2,6 +2,12 @@
 
 参考图是条件，不是自动复制。先写清每张图负责什么，再写改什么、保留什么。
 
+入口边界：
+
+- 本文主要指 Tsubaki.3 `@图片`、Reference Pro 和 Edit Pro 的参考图流程。
+- PixAI 画布「整图重绘」是单底图整体重画，不能默认使用 `@imageN`，见 [whole-image-redraw.md](whole-image-redraw.md)。
+- Haruka v2 传统底图/Img2Img 也不使用 `@imageN`，见 [haruka-v2.md](haruka-v2.md)。
+
 ## 参考图职责表
 
 每次编辑先建立映射。编号本身没有固定含义，用途完全以用户实际指定为准。

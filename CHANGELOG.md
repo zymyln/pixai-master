@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.4 - 2026-10-18
+
+### Added
+
+- 新增 `references/whole-image-redraw.md`，整合 PixAI 画布整图重绘指南，保留 `[UI]/[OBS]/[HEURISTIC]/[UNKNOWN]` 证据等级。
+- 新增 `workflows/whole-image-redraw.md`，提供入口判断、PRESERVE/CHANGE 和实验流程。
+- 新增 `experiments/whole-redraw/`，保存整图重绘专用案例和参数记录。
+- 增加整图重绘入口区分、预设/自訂切换的回归用例。
+
+### Clarified
+
+- 整图重绘是单底图整体重画，不默认支持 `@imageN` 多图引用。
+- Tsubaki.3 `@图片` 与 Haruka v2 传统 Img2Img 不共享同一套参数或引用机制。
+- 手动修改预设下方高级参数后，最终模式记录为「自訂」。
+- 强度、创意影响、结构保留程度、保留时长和色彩匹配的底层机制仍是实验假设，不写成官方定义。
+- 整图重绘底层模型和是否支持多图画风参考仍标为 `[UNKNOWN]`。
+
 ## 0.1.3 - 2026-10-18
 
 ### Added

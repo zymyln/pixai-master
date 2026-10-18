@@ -18,6 +18,9 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 - 不把 Tsubaki.2/Tsubaki.3 不开放的传统 Steps/CFG/Sampler/VAE 当成可用参数。
 - Tsubaki.3 的提示词助手当前只翻译，不自动改写或优化；不要把它说成提示词润色器。
 - Tsubaki.3 的 LoRA 必须检查兼容列表；不兼容的 Pony XL / SDXL LoRA 不得推荐给当前设置。
+- PixAI 整图重绘、Tsubaki.3 `@图片` 生成、Haruka v2 传统 Img2Img 是三个不同入口；不能互套 `@图片`、强度或参数。
+- 整图重绘选择预设后手动修改高级参数，最终模式应记录为「自訂」；不要把结果继续说成某个预设。
+- 整图重绘底层模型、滑杆内部机制和多图参考能力未确认，必须保留 `[UNKNOWN]` / `[HEURISTIC]` 边界。
 - 账号、积分、会员和价格不是本技能的工作范围，除非用户明确要求。
 - 不声称已直接操作 PixAI 网站或调用未验证的 API。真实出图验证必须由用户提供结果或明确另行授权。
 - 用户已明确模型、画幅、构图或参数时，先尊重已有要求；只有发现明显冲突时才提出修正。
@@ -31,11 +34,13 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 单人立绘、半身、全身、服装展示 | [workflows/character-portrait.md](workflows/character-portrait.md) |
 | 只改表情、眼神、嘴角或情绪强度 | [workflows/expression-edit.md](workflows/expression-edit.md) |
 | 用参考图换装、换姿势、换背景或组合多图 | [workflows/reference-image-edit.md](workflows/reference-image-edit.md) |
+| 整图重绘、Canvas full image redraw、画布整体重画 | [workflows/whole-image-redraw.md](workflows/whole-image-redraw.md) |
 | 对已有图片做问题诊断 | [workflows/image-diagnosis.md](workflows/image-diagnosis.md) |
 | 单变量 A/B、复盘、经验沉淀 | [workflows/experiment-and-review.md](workflows/experiment-and-review.md) |
 | 选模型、判断参数是否可用 | [references/model-selection.md](references/model-selection.md) |
 | Haruka v2 标签提示词、LoRA、底图、Offset、Rescale CFG、细节增强/高清 | [references/haruka-v2.md](references/haruka-v2.md) |
 | Tsubaki.3 提示词格式、面板边界、Recipe/LoRA、参考图与实验顺序 | [references/tsubaki3.md](references/tsubaki3.md) |
+| 整图重绘模式、参数假设、PRESERVE/CHANGE 与证据分级 | [references/whole-image-redraw.md](references/whole-image-redraw.md) |
 | 写提示词、构图、光线、冲突排查 | [references/prompt-engineering.md](references/prompt-engineering.md) |
 | 参考图、局部重绘、Reference Pro/Edit Pro | [references/reference-and-editing.md](references/reference-and-editing.md) |
 | 画风积木、Recipe、LoRA、Palette、画师串 | [references/style-and-lora.md](references/style-and-lora.md) |

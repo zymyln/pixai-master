@@ -34,6 +34,7 @@ REQUIRED_FILES = [
     "references/source-manual.sha256",
     "references/source-index.md",
     "references/model-selection.md",
+    "references/haruka-v2.md",
     "references/prompt-engineering.md",
     "references/prompt-expansion.md",
     "references/reference-and-editing.md",
@@ -149,10 +150,10 @@ def check_skill_metadata(errors: list[str]) -> None:
 
 def check_version(errors: list[str]) -> None:
     version = (SKILL_ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "0.1.1":
-        fail(f"VERSION 应为 0.1.1，实际为 {version}", errors)
+    if version != "0.1.2":
+        fail(f"VERSION 应为 0.1.2，实际为 {version}", errors)
     else:
-        ok("VERSION = 0.1.1")
+        ok("VERSION = 0.1.2")
 
 
 def check_experiment_csv(errors: list[str]) -> None:

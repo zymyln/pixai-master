@@ -17,6 +17,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 - 不编造 PixAI 功能、模型支持项、参数、Seed、LoRA 效果或真实出图结果。
 - 不把 Tsubaki.2/Tsubaki.3 不开放的传统 Steps/CFG/Sampler/VAE 当成可用参数。
 - Tsubaki.3 的提示词助手当前只翻译，不自动改写或优化；不要把它说成提示词润色器。
+- Tsubaki.3 使用 `@imageN` 图片引用时，负面提示词功能不可用（用户于 2026-10-19 确认，包含本项目 Flash 引用流程）。该流程不输出独立负面词块，也不再说“如果有负面词框”；将本轮必要限制简洁写进自然语言正文。无图片引用的模式仍以其实际面板为准。
 - Tsubaki.3 的 LoRA 必须检查兼容列表；不兼容的 Pony XL / SDXL LoRA 不得推荐给当前设置。
 - PixAI 整图重绘、Tsubaki.3 `@图片` 生成、Haruka v2 传统 Img2Img 是三个不同入口；不能互套 `@图片`、强度或参数。
 - 整图重绘选择预设后手动修改高级参数，最终模式应记录为「自訂」；不要把结果继续说成某个预设。

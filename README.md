@@ -1,4 +1,4 @@
-# PixAI Master 0.1.5
+# PixAI Master 0.1.6
 
 ## 安装位置
 
@@ -69,7 +69,7 @@ python scripts/validate_skill.py
 - 必要文件是否齐全
 - `SKILL.md` 名称和描述
 - `agents/openai.yaml` 元数据
-- `VERSION` 是否为 `0.1.5`
+- `VERSION` 是否为 `0.1.6`
 - 实验 CSV 表头
 - 原始手册校验和
 - Markdown 相对链接
@@ -105,13 +105,22 @@ python scripts/validate_skill.py
 - 保留 `[UI]/[OBS]/[HEURISTIC]/[UNKNOWN]` 证据等级。
 - 新增 `experiments/whole-redraw/` 独立实验记录目录。
 
-## v0.1.5 变化
+## v0.1.6 变化
+
+- [莉迪娅当前档案](characters/lydia.md)：用户已满意最终一轮画风，第 1 张为继续制作的优先候选，尚未定稿。
+- [满意的双参考案例](experiments/cases/PX-20261019-LYDIA-STYLE-APPROVED.md)：完整保留当轮英文交付稿、图号职责、推荐设置与实际未知参数。
+- [后续探索回顾](experiments/cases/PX-20261019-LYDIA-LATE-REVIEW.md)：保留过度简化、肢体缺失和放弃公共 LoRA 的过程，不虚构因果。
+- [伊蕾娜画风来源](experiments/cases/PX-20261019-ELAINA-STYLE-SOURCE.md)：保存用户找回的原始提示词、思考姿势原稿与助手改写稿。
+- 精细线稿、柔和赛璐璐与服装细节可并存；裁切与头部显示尺寸需要可比。单批用户认可不等于可稳定复现。
+- 未自动上传图片或合并 main；使用 Git 工作副本继续同步。
+
+## v0.1.5 变化（此前阶段记录）
 
 - [莉迪娅候选档案](characters/lydia.md)：记录用户选图方向、实际确认的 Haruka 参数和仍待验证的迁移目标。
 - [跨角色画风一致性](workflows/style-consistency.md)：区分角色设计与绘制标准，分别检查身份保留和画风接近。
 - [默认负面词偏好](references/negative-prompt-defaults.md)：合并完整默认与补充词、交付前处理冲突。
 - 探索可无底图随机多次取样，验证轮再控制变量；已收录造型回顾、认可基线、首轮迁移观察及待试方案四条记录。
-- 本次是基于用户反馈的指令与案例迭代，未运行新的 PixAI 出图，不代表画风迁移已成功。检查结果见 [回归走查](evals/lydia-regression.md)。
+- 当时新的迁移方案没有结果；该阶段未确认成功。后续满意结果另列于 v0.1.6，不覆盖旧实验状态。检查结果见 [回归走查](evals/lydia-regression.md)。
 
 ## 回滚
 
@@ -119,7 +128,7 @@ python scripts/validate_skill.py
 
 ## 跨电脑迁移
 
-- 使用完整 Git 工作副本，或与 VERSION 对应的已验证迁移 ZIP；本轮没有生成 v0.1.5 ZIP。
+- 使用完整 Git 工作副本，或与 VERSION 对应的已验证迁移 ZIP；本轮没有生成 v0.1.6 ZIP。
 - ZIP 内只有一个顶层 `pixai-master/` 文件夹。
 - 所有 Skill 内引用使用相对路径。
 - 不包含账号、令牌、私人图片或绝对机器路径。

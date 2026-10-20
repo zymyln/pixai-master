@@ -17,6 +17,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 - 不编造 PixAI 功能、模型支持项、参数、Seed、LoRA 效果或真实出图结果。
 - 不把 Tsubaki.2/Tsubaki.3 不开放的传统 Steps/CFG/Sampler/VAE 当成可用参数。
 - Tsubaki.3 的提示词助手当前只翻译，不自动改写或优化；不要把它说成提示词润色器。
+- 用户于 2026-10-19 最新反馈：当前 Tsubaki.3 面板似乎根本没有负面提示词选项。后续在该用户当前 Tsubaki.3／Flash 流程中，无论是否引用图片，都只交付正文，不附独立负面词块，也不再说“如果有负面词框”；必要限制简洁写入正文。这是用户当前面板的工作规则，不冒称所有版本/模式的永久官方规格；有新界面证据再更新。
 - Tsubaki.3 的 LoRA 必须检查兼容列表；不兼容的 Pony XL / SDXL LoRA 不得推荐给当前设置。
 - PixAI 整图重绘、Tsubaki.3 `@图片` 生成、Haruka v2 传统 Img2Img 是三个不同入口；不能互套 `@图片`、强度或参数。
 - 整图重绘选择预设后手动修改高级参数，最终模式应记录为「自訂」；不要把结果继续说成某个预设。
@@ -34,6 +35,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 单人立绘、半身、全身、服装展示 | [workflows/character-portrait.md](workflows/character-portrait.md) |
 | 只改表情、眼神、嘴角或情绪强度 | [workflows/expression-edit.md](workflows/expression-edit.md) |
 | 用参考图换装、换姿势、换背景或组合多图 | [workflows/reference-image-edit.md](workflows/reference-image-edit.md) |
+| 同一游戏跨角色画风统一、角色造型图向目标立绘迁移 | [workflows/style-consistency.md](workflows/style-consistency.md) |
 | 整图重绘、Canvas full image redraw、画布整体重画 | [workflows/whole-image-redraw.md](workflows/whole-image-redraw.md) |
 | 对已有图片做问题诊断 | [workflows/image-diagnosis.md](workflows/image-diagnosis.md) |
 | 单变量 A/B、复盘、经验沉淀 | [workflows/experiment-and-review.md](workflows/experiment-and-review.md) |
@@ -47,7 +49,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 高密度标签串 + 英文段落扩写 | [references/prompt-expansion.md](references/prompt-expansion.md) |
 | 图像问题、质量检查、排错 | [references/troubleshooting.md](references/troubleshooting.md) |
 
-角色任务先读 [characters/_template.md](characters/_template.md)，再读对应角色档案。伊蕾娜和妮诺档案目前是草案，未确认信息必须保留“待确认”，不能当成官方设定。
+角色任务先读 [characters/_template.md](characters/_template.md)，再读对应角色档案。伊蕾娜、妮诺和[莉迪娅](characters/lydia.md)档案分别区分项目偏好、候选设计与未确认信息，不能当成官方设定。
 
 ## 标准输出
 
@@ -56,7 +58,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 1. **创作判断**：任务类型、视觉重点、建议工作流，简短说明。
 2. **参考图映射**：逐张写 `@imageN → 用户指定用途 → 必须保留 → 允许改变`。
 3. **PixAI Prompt**：英文、可直接复制、无中文注解。
-4. **Negative Prompt**：仅在该模型/模式支持或确实适用时给出。
+4. **Negative Prompt**：仅在该模型/模式支持或确实适用时给出。遵循[用户默认负面词与交付偏好](references/negative-prompt-defaults.md)，合并默认词和本轮补充词，提供可直接整段替换的完整代码块，不要求用户自行拼接或删除冲突词。
 5. **生成建议**：模型、模式、画幅、分辨率、Seed、LoRA、参考图强度等；不确定的标注“以当前面板为准”。
 6. **下一轮判断指标**：用户回传结果后优先检查什么。
 
@@ -74,6 +76,8 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 - 不用无意义的质量词代替构图；质量词只做保底。
 - 已有图片的修改，先写 `CHANGE` 和 `PRESERVE`，再写提示词。
 - 参考图职责不固定；用户说哪张控制什么，就按哪张执行。多图冲突时以用户指定的主图为准。
+- 先区分自由找灵感与受控验证。用户还在探索时允许无底图多次抽样，不急于固定造型；修改多个设计项或随机 Seed 的结果不用于归因单项参数效果。
+- 跨角色画风任务先读目标图的实际绘制特征，不把“游戏立绘”默认等同于极简平涂。莉迪娅已有用户满意的双参考案例，续作先读角色档案与该案例，不重新从粗略无图模板开始。
 
 ## 角色与实验
 
@@ -92,5 +96,6 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 - 画幅、裁切、人物比例和机位一致。
 - 英文提示词可直接粘贴，`@imageN` 未被破坏。
 - 多人、文字、参考图和编辑范围都有明确职责。
-- 下一轮只改变一个变量，并说明成功判据。
+- 验证轮明确一个主要改变项与成功判据；探索轮说明变化范围，不冒充单变量对照。
+- 正负词、配饰数量/左右位置、年龄感和用户指定色彩没有明显冲突；交付完整可粘贴版本。
 - 未知信息已标注“待确认”或“以当前面板为准”。

@@ -1,0 +1,29 @@
+Use @image1  as the primary visual reference for the character's identity, costume, and illustration style.
+Create a new 2D fantasy JRPG dialogue character illustration of the same character.
+CHARACTER CONSISTENCY:
+Preserve the same silver-gray hair, violet eyes, large witch hat, black and purple cloak, white blouse, dark skirt, gold embroidery, accessories, facial proportions, and polished anime RPG illustration style as @image1 . Do not redesign her appearance or costume.
+NEW POSE — DEEP IN THOUGHT:
+She stands in a relaxed three-quarter pose, with her shoulders slightly turned.
+One elbow rests naturally close to her torso, while her hand is raised in a thoughtful gesture.
+Her index finger rests gently UNDER her chin, supporting it slightly, not touching her lips or mouth.
+Her remaining fingers are naturally curled, and her wrist is relaxed.
+Her other arm hangs comfortably at her side, partially covered by her cloak.
+Her head tilts slightly to one side as she considers a difficult question.
+FACIAL EXPRESSION — SERIOUS THINKING:
+She has a genuinely thoughtful, mildly puzzled expression.
+Her delicate eyebrows are slightly drawn together.
+Her violet eyes look subtly upward and to the side, as if searching for an answer.
+Her mouth is small, naturally closed, and neutral.
+No smile, no smirk, no playful expression.
+She looks intelligent, curious, contemplative, and focused.
+ART STYLE:
+Maintain the exact same refined 2D Japanese fantasy RPG illustration aesthetic as @image1 .
+Clean delicate linework, soft cel shading, harmonious colors, detailed costume rendering.
+COMPOSITION:
+Vertical 3:5 composition, character visible from the top of her witch hat to mid-thigh.
+Same character scale and neutral background as @image1 .
+Keep her full hat, raised hand, and both arms visible.
+IMPORTANT:
+This is a new thinking pose, not a recreation of the original hat-touching pose.
+The hand must rest below the chin, never on the lips.
+No smiling, no exaggerated facial expressions, no additional characters, no text.

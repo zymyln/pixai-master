@@ -27,7 +27,20 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 - 用户已明确模型、画幅、构图或参数时，先尊重已有要求；只有发现明显冲突时才提出修正。
 - 缺失信息不影响执行时，用合理默认继续，并在输出中简短注明假设；只有关键模型/参考图信息才追问。
 
-## 先判断任务
+## 三类分工
+
+本技能的内容按三类组织。先确定料性，再找文件。
+
+| 类 | 管什么 | 入口 |
+| --- | --- | --- |
+| 一 PixAI 本体 | 模型、提示词、工作流、参数、排错 | 下面「用户意图 → 路由」表 |
+| 二 像素工艺 | 游戏内四向、行走帧、精灵表、Perfect Pixel | [像素角色协作流程](workflows/pixel-rpg-character.md) |
+| 三 GPT 辅助 | 用户自己操作网页 GPT 的改图、差分与杂项辅助 | [GPT 辅助经验](gpt/README.md) |
+
+边界：换题材还用得上的是类一；换到非像素项目就用不上的是类二；与素材无关、
+只是把活交给网页 GPT 的是类三。角色结论放 `characters/`，一次性实验放 `experiments/`，都不塞进这三类。
+
+## 先判断任务（类一）
 
 | 用户意图 | 路由 |
 | --- | --- |
@@ -48,18 +61,27 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 画风积木、Recipe、LoRA、Palette、画师串 | [references/style-and-lora.md](references/style-and-lora.md) |
 | 高密度标签串 + 英文段落扩写 | [references/prompt-expansion.md](references/prompt-expansion.md) |
 | 图像问题、质量检查、排错 | [references/troubleshooting.md](references/troubleshooting.md) |
+| 用网页 GPT 改已有图的表情、情绪、状态 | [gpt/image-edit.md](gpt/image-edit.md) |
+| 用网页 GPT 做整理、审查、翻译、脚本 | [gpt/assist.md](gpt/assist.md) |
 
 莉迪娅姿势与表情续作另读 [LoRA 与表情接续案例](experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)，其中包含用户最新选图及已否决方案。
 
 角色任务先读 [characters/_template.md](characters/_template.md)，再读对应角色档案。伊蕾娜、妮诺和[莉迪娅](characters/lydia.md)档案分别区分项目偏好、候选设计与未确认信息，不能当成官方设定。
 
-## 像素小人与 GPT 网页辅助（独立栏目）
+## 类二：像素小人与网页 GPT 协作
 
-当任务是游戏内四向静止、行走帧、像素角色参考或精灵表时，读 [像素角色协作流程](workflows/pixel-rpg-character.md)。它覆盖 PixAI 探索、用户操作网页 GPT、Perfect Pixel、Aseprite 与拆帧验收，不把通用 GPT 生图纳入本技能。
+当任务是游戏内四向静止、行走帧、像素角色参考或精灵表时，读 [像素角色协作流程](workflows/pixel-rpg-character.md)。它覆盖 PixAI 探索、用户操作网页 GPT、Perfect Pixel、Aseprite 与拆帧验收。
 
-- 本用户在像素任务中选择自己操作网页 GPT；默认提供完整可复制提示词，不自行调用 GPT 生图，除非本次明确授权。
 - 每次修改都交付完整替换版，不能只给补充句。模型正文、参考图职责和下一步处理说明分开。
 - 本轮案例与失败边界：[伊蕾娜四向与行走](experiments/cases/PX-20261022-ELAINA-PIXEL-SPRITES.md)；可改写模板：[完整提示词](references/pixel-rpg-prompts.md)。64像素、80×80、四帧、140ms是本项目候选，不是通用标准。
+
+## 类三：GPT 辅助
+
+用户自己操作网页 GPT。本技能只交付可复制的提示词、判读标准与验收条件，不代为调用网页 GPT 生图，除非本次明确授权。
+
+- 图片改图与表情差分：读 [用网页 GPT 做图片改图与差分](gpt/image-edit.md)。核心三条：只写处境不写五官；差分类提示词压到五句以内；先按五条判据确认是改图而不是重画。
+- 非图片的辅助（结构梳理、交叉审查、翻译、脚本）：读 [GPT 非图片辅助](gpt/assist.md)。
+- 网页 GPT 改图有一条硬边界：只改神态，不改结构。需要换构图、换姿势、改服装几何时回类一，不要指望对话式改图。
 
 ## 标准输出
 

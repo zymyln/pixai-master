@@ -1,4 +1,4 @@
-# PixAI Master 0.1.6
+# PixAI Master 0.1.7
 
 ## 安装位置
 

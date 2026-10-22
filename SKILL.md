@@ -49,6 +49,8 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 高密度标签串 + 英文段落扩写 | [references/prompt-expansion.md](references/prompt-expansion.md) |
 | 图像问题、质量检查、排错 | [references/troubleshooting.md](references/troubleshooting.md) |
 
+莉迪娅姿势与表情续作另读 [LoRA 与表情接续案例](experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)，其中包含用户最新选图及已否决方案。
+
 角色任务先读 [characters/_template.md](characters/_template.md)，再读对应角色档案。伊蕾娜、妮诺和[莉迪娅](characters/lydia.md)档案分别区分项目偏好、候选设计与未确认信息，不能当成官方设定。
 
 ## 标准输出

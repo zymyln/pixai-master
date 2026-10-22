@@ -78,3 +78,12 @@
 - [伊蕾娜提示词来源](../experiments/cases/PX-20261019-ELAINA-STYLE-SOURCE.md)
 - [最新满意迁移案例](../experiments/cases/PX-20261019-LYDIA-STYLE-APPROVED.md)
 - [最新完整英文提示词](../experiments/prompts/PX-20261019-LYDIA-STYLE-APPROVED.positive.txt)
+
+## 2026-10-22 接续：姿势与表情已推进
+
+此前“表情之后再做”“今晚停止”属于历史阶段，当前状态以本节为准。
+- 思考姿势批次第 3 张为用户认可的警戒，第 4 张为沉思；第 1/2 张不继续。
+- 去微笑后的平静批次第 2 张，用户确认作为日常平静候选。
+- PixAI 两轮惊讶均被否决；最后一次修订提示词未执行。用户自行用 GPT 自然语言得到“莉迪娅 惊讶.png”，评价效果还行，作为视觉候选。
+- 自训 Haruka v2 画风 LoRA：rpg立绘画风 V1，触发词 bottlevnstyle。用户看到开启与关闭的明显画法差异；实际权重和对照种子未知。不是此前放弃的公共 LoRA。
+- 详细证据、失败与归因边界见[本次接续案例](../experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)。图片未随技能上传，尚未接入游戏。

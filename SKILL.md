@@ -1,6 +1,6 @@
 ---
 name: pixai-master
-description: Create, refine and diagnose PixAI anime illustrations, RPG story CGs, character portraits, expression edits and reference-image workflows. Use when the user requests PixAI prompt engineering, model/settings guidance, character consistency or iterative image critique. Do not use for generic image generation outside PixAI.
+description: Create, refine and diagnose PixAI anime illustrations, RPG story CGs, character portraits, expression edits and reference-image workflows. Use when the user requests PixAI prompt engineering, model/settings guidance, character consistency or iterative image critique. Also covers GPT web assistance for PixAI-related pixel RPG character workflows; not unrelated generic image generation.
 ---
 
 # PixAI Master
@@ -52,6 +52,14 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 莉迪娅姿势与表情续作另读 [LoRA 与表情接续案例](experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)，其中包含用户最新选图及已否决方案。
 
 角色任务先读 [characters/_template.md](characters/_template.md)，再读对应角色档案。伊蕾娜、妮诺和[莉迪娅](characters/lydia.md)档案分别区分项目偏好、候选设计与未确认信息，不能当成官方设定。
+
+## 像素小人与 GPT 网页辅助（独立栏目）
+
+当任务是游戏内四向静止、行走帧、像素角色参考或精灵表时，读 [像素角色协作流程](workflows/pixel-rpg-character.md)。它覆盖 PixAI 探索、用户操作网页 GPT、Perfect Pixel、Aseprite 与拆帧验收，不把通用 GPT 生图纳入本技能。
+
+- 本用户在像素任务中选择自己操作网页 GPT；默认提供完整可复制提示词，不自行调用 GPT 生图，除非本次明确授权。
+- 每次修改都交付完整替换版，不能只给补充句。模型正文、参考图职责和下一步处理说明分开。
+- 本轮案例与失败边界：[伊蕾娜四向与行走](experiments/cases/PX-20261022-ELAINA-PIXEL-SPRITES.md)；可改写模板：[完整提示词](references/pixel-rpg-prompts.md)。64像素、80×80、四帧、140ms是本项目候选，不是通用标准。
 
 ## 标准输出
 

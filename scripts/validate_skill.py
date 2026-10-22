@@ -18,6 +18,9 @@ if hasattr(sys.stdout, "reconfigure"):
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 
 REQUIRED_FILES = [
+    "workflows/pixel-rpg-character.md",
+    "references/pixel-rpg-prompts.md",
+    "experiments/cases/PX-20261022-ELAINA-PIXEL-SPRITES.md",
     "SKILL.md",
     "README.md",
     "CHANGELOG.md",
@@ -158,10 +161,10 @@ def check_skill_metadata(errors: list[str]) -> None:
 
 def check_version(errors: list[str]) -> None:
     version = (SKILL_ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "0.1.7":
-        fail(f"VERSION 应为 0.1.7，实际为 {version}", errors)
+    if version != "0.1.8":
+        fail(f"VERSION 应为 0.1.8，实际为 {version}", errors)
     else:
-        ok("VERSION = 0.1.7")
+        ok("VERSION = 0.1.8")
 
 
 def check_experiment_csv(errors: list[str]) -> None:

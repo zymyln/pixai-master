@@ -1,4 +1,4 @@
-# PixAI Master 0.1.7
+# PixAI Master 0.1.8
 
 ## 安装位置
 
@@ -27,6 +27,12 @@ $pixai-master 诊断这张图为什么不自然，并给下一版提示词。
 - [GITHUB_SYNC_TEST_RESULTS.md](GITHUB_SYNC_TEST_RESULTS.md)：临时仓库中的同步安全测试结果。
 
 当前机器的 `github.com:443` 不稳定，因此生产 remote 使用 `ssh.github.com:443` 的 SSH 别名 `github-pixai`。其他电脑可按 `MULTI_PC_SETUP.md` 选择 HTTPS 或 SSH over 443。
+
+## 像素小人与网页 GPT 辅助
+
+- [制作工作流](workflows/pixel-rpg-character.md)：造型、地图尺度、四向、Perfect Pixel、Aseprite和动画检查。
+- [完整提示词模板](references/pixel-rpg-prompts.md)：PixAI静止、网页GPT侧面与四帧行走、去背景。
+- [伊蕾娜案例](experiments/cases/PX-20261022-ELAINA-PIXEL-SPRITES.md)：认可结果、失败与待验证事项。非通用GPT生图入口。
 
 ## 整图重绘
 

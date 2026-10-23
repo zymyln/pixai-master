@@ -73,6 +73,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 
 当任务是游戏内四向静止、行走帧、像素角色参考或精灵表时，读 [像素角色协作流程](workflows/pixel-rpg-character.md)。它覆盖 PixAI 探索、用户操作网页 GPT、Perfect Pixel、Aseprite 与拆帧验收。
 
+- 情绪动作、独立符号和简单NPC也归类二：先看实际游戏尺度与剧情最小需求，不默认人人四向、多表情。补充见[惊讶与NPC案例](experiments/cases/PX-20261023-PIXEL-EMOTES-NPCS.md)。
 - 每次修改都交付完整替换版，不能只给补充句。模型正文、参考图职责和下一步处理说明分开。
 - 本轮案例与失败边界：[伊蕾娜四向与行走](experiments/cases/PX-20261022-ELAINA-PIXEL-SPRITES.md)；可改写模板：[完整提示词](references/pixel-rpg-prompts.md)。64像素、80×80、四帧、140ms是本项目候选，不是通用标准。
 

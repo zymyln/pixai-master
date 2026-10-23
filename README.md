@@ -1,4 +1,4 @@
-# PixAI Master 0.1.10
+# PixAI Master 0.1.11
 
 ## 三类分工
 
@@ -178,3 +178,5 @@ python scripts/validate_skill.py
 - v0.1.1 的 TC-01、TC-02、TC-04 独立会话测试未执行：当前环境的子会话没有收到测试任务载荷，相关文件已标记“未执行”。
 - 真实出图效果仍需用户实际 PixAI 结果验证；文本测试不等同于视觉成功。
 - 伊蕾娜与妮诺档案是草案，未确认信息保留“待确认”。
+
+像素栏目补充：[惊讶符号与简单NPC经验](experiments/cases/PX-20261023-PIXEL-EMOTES-NPCS.md)，流程和完整模板沿用类二入口。

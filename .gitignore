@@ -53,3 +53,6 @@ venv/
 # Local evidence is opt-in and normally stays outside Git
 experiments/evidence/*
 !experiments/evidence/README.md
+
+# Local agent workspace state and memory, never shared
+.workbuddy/

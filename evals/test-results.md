@@ -1,5 +1,11 @@
 # 测试结果
 
+## v0.1.9 补记（2026-10-23）
+
+- 此前多次记录为「未完成」的 skill-creator `quick_validate.py` 已跑通：`Skill is valid!`，退出码 0。此前失败原因是所用 Python 缺 PyYAML；本次在独立虚拟环境（`~/.workbuddy/binaries/python/envs/default`）安装 PyYAML 6.0.3 后执行，未改动项目依赖，也未安装到全局。
+- 项目自带 `scripts/validate_skill.py` 通过：61 个必要文件、Skill 元数据、VERSION 0.1.9、`experiment-log.csv` 表头、`source-manual.md` 校验和、全部 Markdown 相对链接、无机器专属绝对路径、动态参考图规则。
+- 仅静态结构校验，不代表真实 PixAI 出图成功。未进行新出图、未做数值评分、未运行独立代理评测。
+
 ## v0.1.6 莉迪娅满意案例与收尾归档
 
 - 结构校验通过（58 个必要文件）；Git 同步安全测试在临时仓库9/9通过。

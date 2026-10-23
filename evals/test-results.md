@@ -1,5 +1,10 @@
 # 测试结果
 
+## v0.1.10 补记（2026-10-23）
+
+- 修正 Tsubaki.3 面板事实（`M/L/XL` 是品质档不是尺寸）后，`scripts/validate_skill.py` 通过：61 个必要文件、VERSION 0.1.10、CSV 表头、手册校验和、相对链接、无机器绝对路径、动态参考图规则；`test_sync_safety.py` 9/9。
+- 本轮只改文档事实与交付规则，没有生成新图，不宣称视觉成功。
+
 ## v0.1.9 补记（2026-10-23）
 
 - 此前多次记录为「未完成」的 skill-creator `quick_validate.py` 已跑通：`Skill is valid!`，退出码 0。此前失败原因是所用 Python 缺 PyYAML；本次在独立虚拟环境（`~/.workbuddy/binaries/python/envs/default`）安装 PyYAML 6.0.3 后执行，未改动项目依赖，也未安装到全局。

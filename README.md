@@ -1,4 +1,4 @@
-# PixAI Master 0.1.9
+# PixAI Master 0.1.10
 
 ## 三类分工
 
@@ -88,12 +88,20 @@ python scripts/validate_skill.py
 - 必要文件是否齐全
 - `SKILL.md` 名称和描述
 - `agents/openai.yaml` 元数据
-- `VERSION` 是否为 `0.1.9`
+- `VERSION` 是否为 `0.1.10`
 - 实验 CSV 表头
 - 原始手册校验和
 - Markdown 相对链接
 - 是否出现机器专属绝对路径
 - 参考图用途是否为动态规则
+
+## v0.1.10 变化
+
+- 修正 Tsubaki.3 面板事实：`M/L/XL` 是**品质档**不是尺寸，尺寸由长宽比决定并支持自定义。旧的「16:9 分辨率 M 1280×720」一类写法作废。
+- 补充 2026-10-23 截图证据：竖版长宽比 3:5、1:1、9:16、3:4；与横版那组互为翻转，另有 2 个图标未识别（疑似横竖切换 `[H]`）。
+- 交付规则升级：每次给提示词必须同时给出**长宽比 + 具体像素尺寸 + 品质档**三项。
+- 同步修正 [角色立绘工作流](workflows/character-portrait.md) 与 [伊蕾娜档案](characters/elaina.md) 里把品质档写成尺寸的偏好描述。
+- 详见 [Tsubaki.3 使用指南](references/tsubaki3.md)。
 
 ## v0.1.9 变化
 

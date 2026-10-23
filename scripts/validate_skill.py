@@ -161,10 +161,10 @@ def check_skill_metadata(errors: list[str]) -> None:
 
 def check_version(errors: list[str]) -> None:
     version = (SKILL_ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "0.1.9":
-        fail(f"VERSION 应为 0.1.9，实际为 {version}", errors)
+    if version != "0.1.10":
+        fail(f"VERSION 应为 0.1.10，实际为 {version}", errors)
     else:
-        ok("VERSION = 0.1.9")
+        ok("VERSION = 0.1.10")
 
 
 def check_experiment_csv(errors: list[str]) -> None:

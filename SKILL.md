@@ -1,6 +1,6 @@
 ---
 name: pixai-master
-description: Create, refine and diagnose PixAI anime illustrations, RPG story CGs, character portraits, expression edits and reference-image workflows. Use when the user requests PixAI prompt engineering, model/settings guidance, character consistency or iterative image critique. Also covers GPT web assistance for PixAI-related pixel RPG character workflows; not unrelated generic image generation.
+description: Create, refine and diagnose PixAI anime illustrations, RPG story CGs, character portraits, expression edits and reference-image workflows. Use when the user requests PixAI prompt engineering, model/settings guidance, character consistency or iterative image critique. Also covers GPT web workflows for pixel RPG characters and three-image interior map references; not unrelated generic image generation.
 ---
 
 # PixAI Master
@@ -63,6 +63,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 高密度标签串 + 英文段落扩写 | [references/prompt-expansion.md](references/prompt-expansion.md) |
 | 图像问题、质量检查、排错 | [references/troubleshooting.md](references/troubleshooting.md) |
 | 用网页 GPT 改已有图的表情、情绪、状态 | [gpt/image-edit.md](gpt/image-edit.md) |
+| 用网页 GPT 制作像素游戏室内地图三图参考 | [gpt/pixel-interior-map.md](gpt/pixel-interior-map.md) |
 | 用网页 GPT 做整理、审查、翻译、脚本 | [gpt/assist.md](gpt/assist.md) |
 
 莉迪娅姿势与表情续作另读 [LoRA 与表情接续案例](experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)，其中包含用户最新选图及已否决方案。
@@ -83,11 +84,12 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 
 - 图片改图与表情差分：读 [用网页 GPT 做图片改图与差分](gpt/image-edit.md)。核心三条：只写处境不写五官；差分类提示词压到五句以内；先按五条判据确认是改图而不是重画。
 - 非图片的辅助（结构梳理、交叉审查、翻译、脚本）：读 [GPT 非图片辅助](gpt/assist.md)。
-- 网页 GPT 改图有一条硬边界：只改神态，不改结构。需要换构图、换姿势、改服装几何时回类一，不要指望对话式改图。
+- 像素室内地图的完整场景、物品素材图、空场景三图：读 [室内地图三图流程](gpt/pixel-interior-map.md)。
+- 角色表情差分的网页 GPT 改图边界：只改神态，不改结构。需要换构图、换姿势、改服装几何时回类一，不要指望对话式改图。
 
 ## 标准输出
 
-生成任务默认按以下顺序输出，除非用户只要提示词或已有明确格式：
+PixAI 生成任务默认按以下顺序输出，除非用户只要提示词或已有明确格式；网页 GPT 室内地图任务使用对应工作流：
 
 1. **创作判断**：任务类型、视觉重点、建议工作流，简短说明。
 2. **参考图映射**：逐张写 `@imageN → 用户指定用途 → 必须保留 → 允许改变`。

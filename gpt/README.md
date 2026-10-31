@@ -31,11 +31,13 @@ GPT 不是一个和 PixAI 并列的「另一个工具选项」。它在流程里
 | 已有满意底图，只改神态、情绪、状态 | 网页 GPT | 自然语言可控；PixAI 表情编辑容易把眼型画歪 |
 | 只改局部区域、去背、裁切 | PixAI 局部能力或像素工具 | GPT 一动就是整张，很难只动一块 |
 | 像素小人的四向与行走帧 | 网页 GPT（按像素模板）+ Aseprite | 见 `workflows/pixel-rpg-character.md` |
+| 像素游戏室内地图参考与素材拆分 | 网页 GPT | 完整场景、物品、空场景三图；见室内地图流程 |
 | 文档、结构梳理、审查、翻译、脚本 | GPT | 与 PixAI 无关，不需要出图 |
 
 ## 文件
 
 - [image-edit.md](image-edit.md)：用 GPT 改已有的图，做表情差分。判据、写法、验收全在这里。
+- [pixel-interior-map.md](pixel-interior-map.md)：像素室内地图三图步骤、提示词、组合素材和交付检查。
 - [assist.md](assist.md)：非图片的辅助。目前验证过的少，如实标注。
 
 ## 通用规则

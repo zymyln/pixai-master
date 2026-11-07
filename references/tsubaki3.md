@@ -185,10 +185,27 @@ artist: yoneyama mai
 
 ### LoRA
 
-- 只使用当前 Tsubaki 模型兼容列表中的 LoRA。
+- 只使用当前 Tsubaki 模型兼容列表中的 LoRA（必须为 DiT.3 架构）。
 - 当前截图中的 `Pony XL - Elaina` 和 `Detailed anime style - SDXL pony` 与所选 Tsubaki 不兼容，不得推荐加载。`[U]`
 - 通用“0.7 起调”不能覆盖具体 LoRA 模型卡；优先遵循作者推荐值和触发词。
 - 不同时测试多个 LoRA、Recipe、画师标签和参考图。
+
+#### 实测验证的 DiT.3 风格 LoRA（星穹铁道系列，作者：蜉蝣）
+
+2026-11-07 实测验证两款基于 100 张官方原画训练的 DiT.3 原生风格 LoRA：
+
+1. **`Honkai : Star Rail Eidolon screen illustration Style`**
+   - 触发词：`honkai : star rail eidolon screen illustration style, honkai : star rail eidolon screen illustration art`
+   - 推荐权重：`0.7 ~ 0.9`（0.8 最佳）
+   - 风格特长：暗调电影感（Low-Key）、纯色/深灰蓝暗底、强轮廓光与发丝侧逆光、沉静微光眼眸，极度适合单人半身、近景特写与严肃/警戒情绪。
+2. **`Honkai : Star Rail Art`**
+   - 触发词：`honkai star rail art, honkai star rail game cg`
+   - 推荐权重：`0.7 ~ 0.9`（中远景环境需降至 `0.6 ~ 0.7`）
+   - 风格特长：明亮高调（High-Key）、鲜艳色彩、水润渐变高光眼瞳（Glossy eyes）、倾斜运镜（Dutch angle），二游官方宣传画质感。
+3. **能力边界与偏科提示**：
+   - 上述两款 LoRA 训练集均为官方角色立绘与宣发 CG，**几乎无现代室内写实家具数据**。
+   - 在中远景客厅/大面积复杂家具场景中，易导致背景发糊或坐姿漂移（后滑瘫倒）。
+   - **解法**：中远景需将 LoRA 权重降至 0.6，或叠加细节 LoRA（如 `*Ultimate Detailer*` 0.4 权重），并配合后期 HiRes / 细节增强。
 
 ### Palette
 

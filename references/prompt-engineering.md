@@ -26,18 +26,34 @@ Style and effects
 -> Layout
 ```
 
-## 单图模板
+## 结构化分段语法（针对 DiT/Tsubaki.3 大模型编码器）
+
+当场景、服装或姿势复杂度较高时，纯逗号标签长串容易发生注意力串位（如背景颜色渗透到衣服上，或镜头词被动作吞噬）。实测证实采用结构化分段标题（Structured Headers）能极大幅度提高大模型的语义隔离与执行准确率：
 
 ```text
-[style, lighting, lens, contrast, aspect ratio]
-[one-sentence content summary]
-[character: body, face, hair, eyes, ears/tail, outfit, accessories]
-[pose, gaze, hands, feet, contact points]
-[foreground, midground, background]
-[light source, direction, color temperature, shadow, reflection]
-[mood]
-[quality and consistency constraints]
+[IP与角色前缀], [LoRA触发词], [外貌与标志性服装],
+
+Character Pose:
+[景别], [身体与头部朝向], [面部微表情与眼神], [手部动作与接触物锚点], [神态气质].
+
+Background Environment:
+[具体场景定义], [指定方位的前景装饰物], [远景与景深元素], [环境主光线与氛围].
+
+Camera Shot:
+[机位高度与构图方式], [光源方向与特效词（如 side-backlighting, rim light, bokeh）], [色彩基调与质感].
+
+[解剖保障词], [风格强化词], High quality, high detail, clear image quality.
 ```
+
+### 物理接触点锚定（消除悬空手与骨骼漂移）
+
+- **手部指令**：只要画面中出现双手，必须为手指指定具体的物理接触物或归宿。
+  - 例：`fingers lightly gripping the bag strap`（手指握住背包带）
+  - 例：`holding Little Ica with both hands against their chest`（双手抱在胸前）
+  - 例：`left arm resting along the sofa armrest, fingers relaxed`（手臂沿沙发扶手搭放）
+- **机位与坐姿防漂移**：
+  - 避免盲目使用 `medium-wide shot`（容易诱发俯视监控视角与滑躺）。
+  - 沙发等坐姿场景若要展示全身坐姿与二郎腿，优先使用 `cowboy shot` 配合 `strictly horizontal eye-level camera shot`（严格水平平视）与 `seated upright`（坐正立脊）。
 
 ## 角色档案模板
 

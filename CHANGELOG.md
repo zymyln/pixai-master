@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.11 - 2026-11-07
+
+- 实测收录两款基于 100 张官方图训练的 DiT.3 原生风格 LoRA：`Honkai : Star Rail Eidolon screen illustration Style`（暗调电影感/星魂特化，0.8 权重）与 `Honkai : Star Rail Art`（明亮官方游戏 CG，0.8 权重）。
+- 确立二次元工业级二重影指令：`cel shading, two shadow layers, hard-edged shadows, primary shadow and secondary shadow, crisp shadow edges, Thin line drawing, please make the inner line thin`，有效消除 AI 发灰发脏感。
+- 引入结构化分段语法：针对 Tsubaki.3/DiT 架构，采用 `Character Pose:`、`Background Environment:`、`Camera Shot:` 分块，显著降低注意力串位与属性污染。
+- 确立肢体与手部“物理接触点锚定”法则，解决多余肢体与悬空手问题。
+- 探索坐姿与中远景室内场景边界：收录银狼沙发坐姿二郎腿实验（`PX-20261107-HSR-DIT3-LORA-SILVERWOLF`），明晰角色立绘向 LoRA 缺乏写实家具训练数据的短板，沉淀机位锁定（cowboy shot + 水平平视）与中远景双 LoRA 降权（0.6 权重 + Detailer 0.4）解决方案。
+
 ## 0.1.11 - 2026-10-23
 
 - 类二像素工艺补情绪动作、独立符号、NPC最小需求、柜台遮挡和尺寸对照；追加完整惊讶/NPC/擦杯模板。

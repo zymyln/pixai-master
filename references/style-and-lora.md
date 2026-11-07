@@ -137,7 +137,25 @@ LoRA 用来补模型缺的角色、风格、服装、姿势或概念。
 7. 两个角色 LoRA 容易混脸，不建议。
 8. 架构必须匹配；SDXL LoRA 不能用于 DiT/Tsubaki。
 
-Tsubaki.3 当前面板会把不兼容 LoRA 放入“不相容”区域。用户截图中 `Pony XL - Elaina` 和 `Detailed anime style - SDXL pony` 即属于不可用于当前 Tsubaki 设置的示例。只推荐兼容列表中的 LoRA。`[U]`
+Tsubaki.3 当前面板会把不兼容 LoRA 放入“不相容”区域。用户截图中 `Pony XL - Elaina` 和 `Detailed anime style - SDXL pony` 即属于不可用于当前 Tsubaki 设置的示例。只推荐兼容列表中的 LoRA（如 DiT.3 架构）。`[U]`
+
+### 二次元工业级二重影与线稿指令（通用画质提升）
+
+在搭配风格 LoRA 或裸跑 Tsubaki 时，注入以下动画制作级上色词组，能大幅消除 AI 发脏、发灰的塑料质感，形成硬朗干净的官方番剧/二游画风：
+
+```text
+cel shading, two shadow layers, hard-edged shadows, primary shadow and secondary shadow, 
+clean lineart, crisp shadow edges, Thin line drawing, please make the inner line thin
+```
+
+- `two shadow layers` / `primary shadow and secondary shadow`：强制生成动漫一重影与二重影分层。
+- `Thin line drawing, please make the inner line thin`：自然语言约束五官和内部衣褶线细化，外轮廓维持清晰。
+
+### 角色向 LoRA 的场景发糊与双 LoRA 组合
+
+- 官方立绘/CG LoRA 通常缺乏复杂的现代室内家具训练数据。在中远景室内任务中容易导致沙发、地面发糊。
+- **双 LoRA 搭配**：主画风 LoRA 降至 `0.6 ~ 0.7`，叠加兼容的 DiT.3 细节 LoRA（如 `*Ultimate Detailer*` 权重 `0.4 ~ 0.5`）。
+- **后期补救**：生成后使用 HiRes 高清放大或细节增强（Detail Enhancement）修复发虚的家具硬边缘。
 
 排查顺序：
 

@@ -13,6 +13,7 @@ The script never force-pushes and never silently discards local changes.
 from __future__ import annotations
 
 import argparse
+import shutil
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -38,8 +39,11 @@ class State:
     conflicts: list[str]
 
 
+GIT = shutil.which("git") or "git"
+
+
 def run_git(repo: Path, args: list[str], *, check: bool = True) -> subprocess.CompletedProcess[str]:
-    command = ["git", "-C", str(repo), *args]
+    command = [GIT, "-C", str(repo), *args]
     result = subprocess.run(
         command,
         text=True,

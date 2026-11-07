@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -15,11 +16,12 @@ if hasattr(sys.stdout, "reconfigure"):
 
 ROOT = Path(__file__).resolve().parent.parent
 SYNC = ROOT / "scripts" / "sync_skill.py"
+GIT = shutil.which("git") or "git"
 
 
 def git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
-        ["git", "-C", str(repo), *args],
+        [GIT, "-C", str(repo), *args],
         text=True,
         encoding="utf-8",
         errors="replace",
@@ -50,15 +52,15 @@ def make_pair(tmp: Path, name: str) -> tuple[Path, Path, Path]:
     seed = tmp / f"{name}-seed"
     a = tmp / f"{name}-a"
     b = tmp / f"{name}-b"
-    subprocess.run(["git", "init", "--bare", "--initial-branch=main", str(remote)], check=True, capture_output=True)
-    subprocess.run(["git", "clone", str(remote), str(seed)], check=True, capture_output=True)
+    subprocess.run([GIT, "init", "--bare", "--initial-branch=main", str(remote)], check=True, capture_output=True)
+    subprocess.run([GIT, "clone", str(remote), str(seed)], check=True, capture_output=True)
     configure(seed)
     (seed / "README.md").write_text("seed\n", encoding="utf-8")
     git(seed, "add", "README.md")
     git(seed, "commit", "-m", "seed")
     git(seed, "push", "-u", "origin", "main")
-    subprocess.run(["git", "clone", str(remote), str(a)], check=True, capture_output=True)
-    subprocess.run(["git", "clone", str(remote), str(b)], check=True, capture_output=True)
+    subprocess.run([GIT, "clone", str(remote), str(a)], check=True, capture_output=True)
+    subprocess.run([GIT, "clone", str(remote), str(b)], check=True, capture_output=True)
     configure(a)
     configure(b)
     return remote, a, b

@@ -66,7 +66,7 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 用网页 GPT 制作像素游戏室内地图三图参考 | [gpt/pixel-interior-map.md](gpt/pixel-interior-map.md) |
 | 用网页 GPT 做整理、审查、翻译、脚本 | [gpt/assist.md](gpt/assist.md) |
 
-莉迪娅姿势与表情续作另读 [LoRA 与表情接续案例](experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)，其中包含用户最新选图及已否决方案。星铁风格 DiT.3 LoRA、结构化分段与坐姿室内场景经验见 [DiT.3 风格 LoRA 实测案例](experiments/cases/PX-20261107-HSR-DIT3-LORA-SILVERWOLF.md)。
+莉迪娅姿势与表情续作另读 [LoRA 与表情接续案例](experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)，其中包含用户最新选图及已否决方案。星铁风格 DiT.3 LoRA、结构化分段与坐姿室内场景经验见 [DiT.3 风格 LoRA 实测案例](experiments/cases/PX-20261107-HSR-DIT3-LORA-SILVERWOLF.md)；前伸透视捧脸手势与 aes_Stylemix 手绘质感融合经验见 [长夜月透视手势案例](experiments/cases/PX-20261109-EVERNIGHT-AES-STYLEMIX.md)。
 
 角色任务先读 [characters/_template.md](characters/_template.md)，再读对应角色档案。伊蕾娜、妮诺和[莉迪娅](characters/lydia.md)档案分别区分项目偏好、候选设计与未确认信息，不能当成官方设定。
 

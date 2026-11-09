@@ -150,6 +150,7 @@ clean lineart, crisp shadow edges, Thin line drawing, please make the inner line
 
 - `two shadow layers` / `primary shadow and secondary shadow`：强制生成动漫一重影与二重影分层。
 - `Thin line drawing, please make the inner line thin`：自然语言约束五官和内部衣褶线细化，外轮廓维持清晰。
+- **与手绘草线 LoRA 搭配**：配合 `aes_Stylemix`（触发词 `sketchy linework,`），能将手绘铅笔质感与双层立体阴影完美融合，大幅增强插画艺术感。
 
 ### 角色向 LoRA 的场景发糊与双 LoRA 组合
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.11 - 2026-11-09
+
+- 实测收录 Pyxis 训练的顶流手绘草线 LoRA `aes_Stylemix`（DiT.3 / XL，触发词 `sketchy linework,`）。
+- 确立高难度镜头前伸透视（短缩法）手势描述模板：`foreshortened perspective, palm facing up, five slender fingers naturally spread and softly curved, hovering intimately as if about to cup the viewer's face`，完美解决近镜头手部崩坏并实现手心朝上五指分明。
+- 归档星铁长夜月半身照实验案卷（`PX-20261109-EVERNIGHT-AES-STYLEMIX`），验证了进攻魅惑神态、二重影赛璐璐与手绘草线风格的高水准融合。
+
 ## 0.1.11 - 2026-11-07
 
 - 实测收录两款基于 100 张官方图训练的 DiT.3 原生风格 LoRA：`Honkai : Star Rail Eidolon screen illustration Style`（暗调电影感/星魂特化，0.8 权重）与 `Honkai : Star Rail Art`（明亮官方游戏 CG，0.8 权重）。

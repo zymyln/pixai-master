@@ -51,6 +51,8 @@ Camera Shot:
   - 例：`fingers lightly gripping the bag strap`（手指握住背包带）
   - 例：`holding Little Ica with both hands against their chest`（双手抱在胸前）
   - 例：`left arm resting along the sofa armrest, fingers relaxed`（手臂沿沙发扶手搭放）
+  - 例（透视互动）：`hand extended forward in a dramatic foreshortened perspective, palm facing up, five slender fingers naturally spread and softly curved, hovering intimately as if about to cup the viewer's face`（前伸透视捧脸）
+- **镜头透视与景深分离**：当手部处于极近前景时，在 `Camera Shot:` 补充 `Cinematic depth of field with the reaching hand in the immediate foreground, transitioning into sharp, crisp focus on her captivating face and alluring eyes`，避免前景手部与脸部焦点争抢或比例失衡。
 - **机位与坐姿防漂移**：
   - 避免盲目使用 `medium-wide shot`（容易诱发俯视监控视角与滑躺）。
   - 沙发等坐姿场景若要展示全身坐姿与二郎腿，优先使用 `cowboy shot` 配合 `strictly horizontal eye-level camera shot`（严格水平平视）与 `seated upright`（坐正立脊）。

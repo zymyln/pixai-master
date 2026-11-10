@@ -52,6 +52,10 @@ Camera Shot:
   - 例：`holding Little Ica with both hands against their chest`（双手抱在胸前）
   - 例：`left arm resting along the sofa armrest, fingers relaxed`（手臂沿沙发扶手搭放）
   - 例（透视互动）：`hand extended forward in a dramatic foreshortened perspective, palm facing up, five slender fingers naturally spread and softly curved, hovering intimately as if about to cup the viewer's face`（前伸透视捧脸）
+  - 例（内敛情绪）：`right gloved hand is raised gently near her collarbone, fingers softly relaxed in a natural and understated posture`（轻抚锁骨/领口，低张力自然松弛）
+- **发丝遮单眼与复杂情绪表达**：
+  - 避免生成畸形独眼的自然遮蔽法：`subtle melancholic breeze sweeps her bangs across her face, naturally covering and shadowing her left eye, leaving only her right eye visible`（通过微风与厚重发丝在面部投下阴影遮盖单眼，符合物理规律）。
+  - 虚无/空茫/哀伤的情绪层次：`single exposed eye gazes directly at the viewer with a distant, gentle, and sorrowful expression of emptiness and fading memories; lips slightly parted in a quiet, bittersweet calm`（结合下颌微扬 `head tilts gently back`，营造深邃电影感）。
 - **镜头透视与景深分离**：当手部处于极近前景时，在 `Camera Shot:` 补充 `Cinematic depth of field with the reaching hand in the immediate foreground, transitioning into sharp, crisp focus on her captivating face and alluring eyes`，避免前景手部与脸部焦点争抢或比例失衡。
 - **机位与坐姿防漂移**：
   - 避免盲目使用 `medium-wide shot`（容易诱发俯视监控视角与滑躺）。

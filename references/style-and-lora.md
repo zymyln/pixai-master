@@ -152,6 +152,26 @@ clean lineart, crisp shadow edges, Thin line drawing, please make the inner line
 - `Thin line drawing, please make the inner line thin`：自然语言约束五官和内部衣褶线细化，外轮廓维持清晰。
 - **与手绘草线 LoRA 搭配**：配合 `aes_Stylemix`（触发词 `sketchy linework,`），能将手绘铅笔质感与双层立体阴影完美融合，大幅增强插画艺术感。
 
+### DiT.3 风格 LoRA 实战三大法则（三案联合总结）
+
+基于星铁长夜月初测（`PX-20261109-EVERNIGHT-AES-STYLEMIX`）、黄泉情绪纯化（`PX-20261110-ACHERON-AES-STYLEMIX-SOLITUDE`）与长夜月双 LoRA 进阶（`PX-20261110-EVERNIGHT-DUAL-LORA-EYES`）三组实操，确立以下工业化法则：
+
+#### 法则一：纯化风格的“提示词减法原则”（Prompt Reduction）
+- **痛点**：传统习惯性在提示词中追加 IP 风格词（如 `honkai star rail art, honkai star rail game cg`）。
+- **机理**：强风格 LoRA（如 `aes_Stylemix`）拥有极强的个人笔触。底模中的 IP 官方画风标签强行关联商业手游 3D 平滑、规整高光，会导致“底模商业平滑 vs LoRA 手绘毛线”发生注意力冲突，不仅稀释 LoRA 表现力，还会让画面显得僵硬油腻。
+- **操作标准**：**只保留角色本体标签与特征词**（如 `character: acheron_(honkai:_star_rail), 1girl, solo, acheron, long purple hair...`），彻底删除游戏风格词，让风格控制权 100% 留白给 LoRA。
+
+#### 法则二：双 LoRA“主画风 + 局部特化 Detailer”黄金配比（0.7 + 0.4）
+- **痛点**：单靠主风格 LoRA 时，局部器官（如眼眸虹膜多层高光、浓密睫毛）常受限于风格笔触而精细度不足；但随意叠加第二个 LoRA 容易导致脸部风格打架变脏。
+- **黄金配比公式**：
+  - **主风格 LoRA**（如 `aes_Stylemix`）：维持在 **0.7**（主导画面 70% 的骨骼、线条、阴影与构图）；
+  - **局部特化 LoRA**（如 `Beautiful Eyes - Anime / Douyin Eyes`）：严格控制在 **0.4**（作为局部 Detailer 注入晶莹多层虹膜与暗黑浓密睫毛，绝不高权越权）。
+- **实效验证**：长夜月在 0.7 + 0.4 配比下，双眼展现出水晶切割般的璀璨反光，同时脸庞与发丝完全保留了手绘草线质感，前伸捧脸手势亦毫无形变。
+
+#### 法则三：复杂交互肢体的短缩法（Foreshortening）与接触点锚定
+- **手部与镜头交互**：前伸透视必须明确三要素——空间短缩法（`in a dramatic foreshortened perspective`）、手心与五指状态（`palm facing up, with five slender fingers naturally spread and softly curved`）、近大远小景深分离（`hand in the immediate foreground, transitioning into sharp focus on her face`）。
+- **内敛神态低张力接触**：表达忧郁、空茫或沉思时，手部采用自然松弛的身体接触点（如 `gloved hand raised gently near her collarbone, fingers softly relaxed in an understated posture`），配合发丝遮单眼（`hair over one eye, single eye visible`）与微仰下颌，稳定人体结构的同时最大化情绪张力。
+
 ### 角色向 LoRA 的场景发糊与双 LoRA 组合
 
 - 官方立绘/CG LoRA 通常缺乏复杂的现代室内家具训练数据。在中远景室内任务中容易导致沙发、地面发糊。

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.12 - 2026-11-10
+
+- **三案联合总结与工业化方法论整合**：联合归档长夜月透视手势初测（`PX-20261109-EVERNIGHT-AES-STYLEMIX`）、黄泉风格纯化与虚无情绪实测（`PX-20261110-ACHERON-AES-STYLEMIX-SOLITUDE`）以及长夜月双 LoRA 水晶眼眸特化实测（`PX-20261110-EVERNIGHT-DUAL-LORA-EYES`），沉淀 DiT.3 风格 LoRA 实战三大法则。
+- **纯化风格的提示词减法原则**：在强风格 LoRA（如 `aes_Stylemix`）任务中，实测证实应彻底删除底模关联的游戏商业画风词（如 `honkai star rail art, honkai star rail game cg`），仅保留角色本体标签与特征词，避免商业平滑与手绘草线注意力冲突，让 LoRA 发挥 100% 艺术张力。
+- **双 LoRA 堆叠黄金配比（0.7 + 0.4）**：实测收录 Toki 训练的眼部特化 LoRA `Beautiful Eyes - Anime / Douyin Eyes, Eye enhancement`（DiT.3/DiT.2/XL，591万使用，触发词 `anime eyes, douyin eyes, detailed eyes, high detail eyes, multicolored iris, detailed iris, full lashes, dark lashes,`）；确立「主画风 LoRA 0.7 + 局部特化 Detailer 0.4」黄金配比，在完全不污染手绘草线骨架的前提下，实现眼眸水晶折射光感与多层虹膜质变飞跃。
+- **验证 Tsubaki.3 Flash 效能**：实机验证 Flash 模型在承载复杂多 LoRA 与 864×1152 纵向构图下的极速出图与高精解剖保真度。
+- **高难度情绪与发丝遮眼模板**：确立微风发丝自然遮蔽单眼（`hair over one eye, single eye visible`）、微仰下颌与清冷虚无空茫眼神描述，配合锁骨/领口低张力手部接触点锚定。
+
 ## 0.1.11 - 2026-11-09
 
 - 实测收录 Pyxis 训练的顶流手绘草线 LoRA `aes_Stylemix`（DiT.3 / XL，触发词 `sketchy linework,`）。

@@ -205,7 +205,15 @@ artist: yoneyama mai
 3. **`aes_Stylemix`（作者：Pyxis，271万次使用）**
    - 触发词：`sketchy linework,`
    - 风格特长：顶流手绘草线质感（Sketchy Linework）。打破常规 AI 平涂的死板，赋予发丝、衣物边缘极具张力的艺术铅笔/墨水线条，与二重影赛璐璐技术词相性极佳，适合极具冲击力的高级日漫立绘。
-4. **能力边界与偏科提示**：
+4. **`Beautiful Eyes - Anime / Douyin Eyes, Eye enhancement`（作者：Toki，591万次使用）**
+   - 架构：`DiT.3 / DiT.2 / XL`
+   - 官方触发词：`anime eyes, douyin eyes, detailed eyes, high detail eyes, multicolored iris, detailed iris, full lashes, dark lashes,`
+   - 推荐权重：`0.3 ~ 0.5`（最佳推荐 `0.4` 作为局部细节增强器 Detailer 叠加）
+   - 风格特长：眼眸器官级特化、多层彩色虹膜（Multicolored iris）、水晶通透反光（Crystal Eyes）、浓密深邃睫毛。低权（0.4）与主画风 LoRA 堆叠时不抢占面部或衣物线稿，实现眼部细节质变跃升。
+5. **模型版本实测经验（`Tsubaki.3 Flash`）**：
+   - 实测已完全兼容多 LoRA 叠加（如 `aes_Stylemix 0.7` + `Beautiful Eyes 0.4`）与 `864×1152` 分辨率。
+   - 生成响应速度极快，且在眼部微细节、手部复杂短缩透视与硬边二重影上无精度衰减，适合高频实战生产。
+6. **能力边界与偏科提示**：
    - 官方立绘 LoRA 训练集通常侧重角色本身，**缺乏现代室内写实家具数据**。
    - 在中远景客厅/大面积复杂家具场景中，易导致背景发糊或坐姿漂移（后滑瘫倒）。
    - **解法**：中远景需将 LoRA 权重降至 0.6，或叠加细节 LoRA（如 `*Ultimate Detailer*` 0.4 权重），并配合后期 HiRes / 细节增强。

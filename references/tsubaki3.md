@@ -139,7 +139,23 @@ Style and effects -> Content summary -> Character description -> Text design -> 
 - 参考图是条件，不是像素级复制或刚性构图锁定。
 - 当前截图没有证明 Tsubaki.3 有 Haruka 式强度滑杆；不要把 SDXL 的 Strength 数值直接套用。`[U]`
 
-参考图编辑先写：
+### 2026-11-10 截图实证：输入框 @ 提及与官方示例 `[U]`
+
+- **官方原生引导文案**：提示词输入框占位符实证确认——“試試使用 `@` 來提及參考圖片，把它帶入你的提示詞中，這樣就能保留參考圖片裡你喜歡的部分，同時依照你的想法做調整——例如：讓 `@image1` 中的角色手持一束花，對著鏡頭微笑，生成一張全新的圖片。”
+- **输入方式**：在提示词框中键入 `@` 符号，系统会按已上传的图片卡片顺序调出或自动匹配 `@image1`、`@image2` 等代号。
+- **书写规范**：
+  - 必须写成纯英文字符 `@image1`（小写、紧凑无空格），严禁写成 `@ image1` 或 `@image 1`；
+  - 交付给用户的提示词必须保持为纯文本 `@image1`，严禁在英文提示词内部包裹 Markdown 反引号（如 `` `@image1` `` 会干扰底层 token 解析）；
+  - `@image` 引用时面板不支持独立负面提示词，必要约束一律写在正面提示词中；
+  - 当前面板下，使用 `@image` 时不要挂载外置画风 LoRA，避免引起图源冲突。
+- **两种典型写法**：
+  1. **自然语言句式（适合单图轻量修改）**：
+     - `Have the character in @image1 hold a bouquet of flowers, smiling at the camera, generating a brand new image.`
+     - `Change the @image1 character's expression to an angry questioning glare while keeping everything else unchanged.`
+  2. **结构化分块句式（适合大幅换动作、多图控制或复杂剧情场景）**：
+     - 先声明 `REFERENCE ROLES`，再分别声明 `PRESERVE FROM @image1` 与 `CHANGE POSE AND EXPRESSION`，最后定义环境与机位，确保复杂动态下角色特征与服装细节不发生严重漂移。
+
+参考图编辑结构化范例：
 
 ```text
 Use @image1 as the composition reference.

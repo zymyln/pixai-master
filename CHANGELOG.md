@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.13 - 2026-11-11
+
+- **画师串（Artist Strings）系统化实机测评与成图归档**：在 `Tsubaki.3 Flash` 架构下单变量深度测评 5 大热门画师串，完成 5 份实操案卷归档，同步随附提示词与成图证据（`experiments/evidence/`）。
+- **`artist: mika pikazo`（波普街头撞色）**：归档 `PX-20261111-ARTIST-MIKA-PIKAZO`。实机验证了极端高饱和波普艺术、多色层级虹膜与街头机能贴纸的极强响应；结合星铁银狼实机测试，沉淀了 DiT.3 架构注意力雪崩效应（固定种子删词导致全局姿势突变，文生图需随机种子重抽或使用画布涂抹修图）。
+- **`artist: sincos`（怀旧校园空气感）**：归档 `PX-20261111-ARTIST-SINCOS`。复盘了基础站姿容易被底模收敛为呆滞 90 度纯侧面立正站姿的病因，确立破局法则：必须注入靠窗回眸动态叙事与黄昏斜射逆光切割，并适度拉高权重至 1.15。
+- **`artist: rouka (akatyann)` 与 `artist: azuru`（萌系与官方原案融合）**：归档 `PX-20261111-ARTIST-ROUKA-AZURU`。确立 Danbooru 权威标准消歧义标签为 `artist: rouka (akatyann)`；针对摘掉魔女帽后角色脸型被 Rouka 幼态化圆脸洗脑的问题，沉淀了“三大发型硬锚点法则”（呆毛 `ahoge` + 鬓角细麻花辫 `two thin braided sidelocks` + 尖下巴 `sharp chin`）与主客画师配比法则（官方原案 Azure 1.0 : 客席萌系 Rouka 0.8）。
+- **`artist: kantoku`（老式经典 Galgame）**：归档 `PX-20261111-ARTIST-KANTOKU`。实机验证监督三大招牌灵魂要素：红黑苏格兰格纹百褶裙、树荫斑驳光影空气感、以及一只脚微翘乐福鞋轻悬脚尖（`one foot slightly raised with one shoe loosely dangling from her foot`）的松弛日常感。
+- **`artist: jyt`（二次元绝缘体 / 壁纸级唯美画风）**：归档 `PX-20261111-ARTIST-JYT`。实机验证该画师在 Tsubaki.3 Flash 下清爽通透的糖果色调（Candy palette）、晶莹棉花糖发丝光感与手持冰饮的元气青春感，达到 Wallpaper Engine 热门动态壁纸水准。
+- **扩展手册指南**：在 `references/style-and-lora.md` 建立「Tsubaki.3 已验证热门画师档案库」与「DiT.3 架构画师串实战两大铁律（注意力雪崩与三大发型硬锚点法则）」。
+
 ## 0.1.12 - 2026-11-10
 
 - **三案联合总结与工业化方法论整合**：联合归档长夜月透视手势初测（`PX-20261109-EVERNIGHT-AES-STYLEMIX`）、黄泉风格纯化与虚无情绪实测（`PX-20261110-ACHERON-AES-STYLEMIX-SOLITUDE`）以及长夜月双 LoRA 水晶眼眸特化实测（`PX-20261110-EVERNIGHT-DUAL-LORA-EYES`），沉淀 DiT.3 风格 LoRA 实战三大法则。

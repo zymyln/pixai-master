@@ -55,6 +55,10 @@ Change the character's right-hand V-sign gesture to a thumbs-up while keeping th
 Have the character in @image1 hold a cherry blossom branch.
 ```
 
+```text
+Have the character in @image1 hold a bouquet of flowers, smiling at the camera, generating a brand new image.
+```
+
 ## CHANGE / PRESERVE
 
 编辑任务先写：

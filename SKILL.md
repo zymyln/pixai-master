@@ -66,9 +66,9 @@ description: Create, refine and diagnose PixAI anime illustrations, RPG story CG
 | 用网页 GPT 制作像素游戏室内地图三图参考 | [gpt/pixel-interior-map.md](gpt/pixel-interior-map.md) |
 | 用网页 GPT 做整理、审查、翻译、脚本 | [gpt/assist.md](gpt/assist.md) |
 
-莉迪娅姿势与表情续作另读 [LoRA 与表情接续案例](experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)，其中包含用户最新选图及已否决方案。星铁风格 DiT.3 LoRA、结构化分段与坐姿室内场景经验见 [DiT.3 风格 LoRA 实测案例](experiments/cases/PX-20261107-HSR-DIT3-LORA-SILVERWOLF.md)；前伸透视捧脸手势与 aes_Stylemix 手绘质感融合见 [长夜月透视手势案例](experiments/cases/PX-20261109-EVERNIGHT-AES-STYLEMIX.md)；去风格词纯化与单眼虚无情绪见 [黄泉风格纯化案例](experiments/cases/PX-20261110-ACHERON-AES-STYLEMIX-SOLITUDE.md)；双 LoRA 黄金配比（0.7画风+0.4眼部Detailer）见 [长夜月双LoRA眼部特化案例](experiments/cases/PX-20261110-EVERNIGHT-DUAL-LORA-EYES.md)。
+莉迪娅姿势与表情续作另读 [LoRA 与表情接续案例](experiments/cases/PX-20261022-LYDIA-EXPRESSIONS.md)，其中包含用户最新选图及已否决方案。星铁风格 DiT.3 LoRA、结构化分段与坐姿室内场景经验见 [DiT.3 风格 LoRA 实测案例](experiments/cases/PX-20261107-HSR-DIT3-LORA-SILVERWOLF.md)；前伸透视捧脸手势与 aes_Stylemix 手绘质感融合见 [长夜月透视手势案例](experiments/cases/PX-20261109-EVERNIGHT-AES-STYLEMIX.md)；去风格词纯化与单眼虚无情绪见 [黄泉风格纯化案例](experiments/cases/PX-20261110-ACHERON-AES-STYLEMIX-SOLITUDE.md)；双 LoRA 黄金配比（0.7画风+0.4眼部Detailer）见 [长夜月双LoRA眼部特化案例](experiments/cases/PX-20261110-EVERNIGHT-DUAL-LORA-EYES.md)；在原七海（柚子社画风 0.45 + 双画师串、`@image` 互斥实测、宽屏留白与 GPT 材质精修）见 [在原七海柚子社画风案例](experiments/cases/PX-20261116-NANAMI-YUZUSOFT-STYLE.md)。
 
-角色任务先读 [characters/_template.md](characters/_template.md)，再读对应角色档案。伊蕾娜、妮诺和[莉迪娅](characters/lydia.md)档案分别区分项目偏好、候选设计与未确认信息，不能当成官方设定。
+角色任务先读 [characters/_template.md](characters/_template.md)，再读对应角色档案。伊蕾娜、妮诺、[莉迪娅](characters/lydia.md)和[在原七海](characters/arihara-nanami.md)档案分别区分项目偏好、候选设计与未确认信息，不能当成官方设定。
 
 ## 类二：像素小人与网页 GPT 协作
 

@@ -1,0 +1,5 @@
+(artist: azuru:1.2), (artist: yoneyama mai:0.9), high-end Japanese visual novel event CG, crisp cel-shaded anime lineart, rich lighting contrast,
+
+REFERENCE ROLES:
+Use @image1 as the exact layout, camera angle, pose, and composition reference. PRESERVE the exact asymmetric hand placement from @image1: her right hand reaching back to rest on the broomstick shaft behind her near the bristles, and her left hand resting lightly on her lap. Keep the exact sideways sitting posture, bare legs, brown boots, flowing silver hair, witch hat, and the high-altitude cloud sea horizon with the distant sun.
+CHANGE the rendering style from @image1 to the refined light novel illustration and cinematic anime CG aesthetic of azuru and yoneyama mai: replace any thick or stiff lines with delicate crisp linework, luminous volumetric sunset light, subtle skin subsurface warmth, rich translucent cloth shading, and deep atmospheric aerial perspective.

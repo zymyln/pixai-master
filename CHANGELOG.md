@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.14 - 2026-11-16
+
+- **三段式 16:9 横版剧情 CG 工业流实证归档（`PX-20261116-THREE-STAGE-CG-PIPELINE`）**：完成伊蕾娜高空乘扫帚“忧郁离去” 16:9 CG 实战全流程沉淀，确立 `Tsubaki.3 Flash XL 打底 → GPT 单轮精修 → Tsubaki.3 单挂 @image1 + 画师串洗画风` 三段式管线，在保留构图与动作的同时彻底剥离 GPT 厚重线条感。
+- **非对称手部 `PRESERVE` 锚点规则**：针对 `@image1` 重绘时容易将“右手后撑扫帚、左手轻搭膝上”漂移回“双手搭膝前”的问题，确立必须在 `PRESERVE` 中拆解写死左右手各自落点的写法。
+- **新收录画师与避坑记录**：
+  - 在 `references/style-and-lora.md` 补充 `artist: mochizuki_shiina`（高饱和商业手游 CG 光感、手部姿势保真极高）与 `artist: rella`（高空氛围感强，但 `1.1` 权重会拉偏伊蕾娜原作脸型）。
+  - 在 `workflows/rpg-story-cg.md` 固化三段式横版 CG 规范、禁止双同主体 `@image` 互撞、以及远景 CG 慎用市集 `Portrait` Recipe 的避坑结论。
+
 ## 0.1.13 - 2026-11-11
 
 - **画师串（Artist Strings）系统化实机测评与成图归档**：在 `Tsubaki.3 Flash` 架构下单变量深度测评 5 大热门画师串，完成 5 份实操案卷归档，同步随附提示词与成图证据（`experiments/evidence/`）。

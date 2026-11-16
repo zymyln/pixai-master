@@ -79,6 +79,17 @@ consistent face and outfit, natural hands, correct contact with the broom, no ex
 - 情绪是否克制而非靠恐怖词堆砌
 - 是否只有一个主景别和一个主机位
 
+## 三段式横版 CG 工业流程（2026-11-16 实证）
+
+针对 16:9 中远景剧情 CG，单轮文生图容易顾此失彼，已实机验证以下三段式流程（详见 [PX-20261116-THREE-STAGE-CG-PIPELINE.md](../experiments/cases/PX-20261116-THREE-STAGE-CG-PIPELINE.md)）：
+
+1. **Stage 1（`Tsubaki.3 Flash` XL 档）**：建立 16:9 构图、光源与远景透视。**远景切勿用 M 档**，否则小人脸细节会塌陷。
+2. **Stage 2（GPT 单轮精修）**：一次性修准手部解剖、衣褶与细节完整度；**不要在 GPT 中连续多轮微调**，否则日系画风会持续走偏。
+3. **Stage 3（`Tsubaki.3` 单挂 `@image1` + 画师串，不挂 LoRA）**：用 Stage 2 产物作唯一 `@image1` 洗去 GPT 感、回归纯正日系 CG（如提高权重的 `azuru + yoneyama mai`，或 `mochizuki_shiina`）。
+   - **手部防漂移**：若存在非对称手势（如一手后撑扫帚、一手搭膝上），必须在 `PRESERVE` 中拆解写明左右手各自位置。
+   - **严禁双同主体 `@image` 互撞**：构图定型后只挂单张 `@image1`，不要把两张不同角度的同角色飞扫帚图同时塞入参考图槽位。
+   - **远景不用 `Portrait` Recipe**：`Portrait` 类 Recipe 会强迫角色看镜头并裁切全身/降低远景精度。
+
 ## 真实出图状态
 
 本工作流只生成提示词和参数建议。真实 CG 效果需用户实际出图后记录；没有结果时不得声称已验证。

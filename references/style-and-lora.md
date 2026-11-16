@@ -217,6 +217,8 @@ artist: 92M, artist: yoneyama mai, artist: mika pikazo, artist: nanoka-san
 | **Azure**<br>`artist: azuru` | 空灵淡雅轻小说仙气、细腻水彩微风发丝、《魔女之旅》官方原案 | 原作插画还原、淡雅水彩奇幻风、端庄秀丽角色 | 与客席画师搭配时建议设为主导（权重 `1.0` 或更高），将客席萌系画师降为 `0.8` 辅助润色 |
 | **Kantoku**<br>`artist: kantoku` | 经典 2010 年代老式 Galgame 视觉小说 CG、通透水润光泽 | 经典夏日校服、红黑苏格兰格子裙、木长椅、树荫斑驳碎光 | 监督灵魂三要素高稳定复现：格子百褶裙、光影空气感、以及一只脚微翘悬鞋小动作（`loosely dangling from foot`） |
 | **Jyt**<br>`artist: jyt` | “动态壁纸区常客”（二次元绝缘体）、清透干净无油腻感、薄荷糖果色 | 露台冷饮、元气夏装、Wallpaper Engine 唯美壁纸级插画 | 权威标签为 `artist: jyt`；搭配 `vibrant candy color palette, soft translucent lighting` 能激发出极佳的棉花糖渐变发色 |
+| **Mochizuki Shiina**<br>`artist: mochizuki_shiina` | 商业手游活动 / 抽卡级 CG 质感、清澈宝石蓝天、薰衣草发丝反光与强轮廓光 | 16:9 宏大剧情 CG、奇幻高空/逆光特写 | 单挂 `@image1` 重绘时对非对称手部姿势保真度极高，画面商业感极强；若需更贴近原作轻小说脸型，可与原作画师混配 |
+| **Rella**<br>`artist: rella` | 极高空气感、圣洁通透的天空光辉与精细发丝氛围 | 大场景天空/幻想光影氛围图 | 2026-11-16 实测与 `azuru:1.0` 混配时，若权重给到 `1.1` 会把既有角色（如伊蕾娜）的脸型拉离原作神态，用于特定角色时需压低权重 |
 
 ### DiT.3 架构画师串实战两大铁律（2026-11-11 实机验证）
 

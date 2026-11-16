@@ -208,6 +208,10 @@ def check_relative_links(errors: list[str]) -> None:
                 continue
             target = unquote(parsed.path)
             resolved = (path.parent / target).resolve()
+            evidence_dir = (SKILL_ROOT / "experiments" / "evidence").resolve()
+            if resolved.is_relative_to(evidence_dir) and resolved != evidence_dir / "README.md":
+                # experiments/evidence/* is gitignored and stays local outside Git
+                continue
             if not resolved.exists():
                 bad.append(f"{path.relative_to(SKILL_ROOT)} -> {raw}")
     if bad:

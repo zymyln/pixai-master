@@ -46,7 +46,7 @@ Tsubaki.3 与 Haruka v2/SDXL 不是同一套参数逻辑：
 | 图片引用 | 上传区提示可用 `@` 提及参考图 | 使用界面实际生成的 `@imageN` |
 | 高级设置 | 截图只见 `Seed` 标题，其他未展开 | 不猜测负向提示词、强度滑杆或 HiRes |
 
-未在截图中确认的参考图强度、HiRes、面部修复等入口，不要写成固定功能。负面提示词按以下最新用户面板反馈处理。
+未在截图中确认的参考图强度、面部修复等入口，不要写成固定功能。**2026-11-16 用户明确确认：`Tsubaki.3` 模型本身没有高清放大（HiRes）功能。** `[U]` 负面提示词按以下最新用户面板反馈处理。
 
 ### 2026-10-23 修正：M/L/XL 是品质档，尺寸由长宽比决定
 
@@ -243,7 +243,11 @@ artist: yoneyama mai
 6. **能力边界与偏科提示**：
    - 官方立绘 LoRA 训练集通常侧重角色本身，**缺乏现代室内写实家具数据**。
    - 在中远景客厅/大面积复杂家具场景中，易导致背景发糊或坐姿漂移（后滑瘫倒）。
-   - **解法**：中远景需将 LoRA 权重降至 0.6，或叠加细节 LoRA（如 `*Ultimate Detailer*` 0.4 权重），并配合后期 HiRes / 细节增强。
+   - **解法**：中远景需将 LoRA 权重降至 0.6，或叠加细节 LoRA（如 `*Ultimate Detailer*` 0.4 权重）；由于 `Tsubaki.3` 本身无内置高清放大（HiRes）功能，大画幅远景的精细衣物纹理可改由网页 GPT 单轮 3 句话局部精修补足。
+7. **`Detailed Anime style`（作者：イオ，176k 使用，2026-11-16 春日野穹案例实测）** `[U]`/`[V]`：
+   - **架构与卡片信息**：顶部标签含 `DiT.3 / DiT.2 / XL`（基础模型标注 `Illustrious-XL-v1.0`），可用于 `Tsubaki.3`。
+   - **触发词避坑**：作者卡片写 `(anime coloring:2.0), (anime screencap:2.0), (official art:1.5), smooth skin, sharp focus, (clean lines:1.2)`；在 `Tsubaki.3` 中应**去掉 `:2.0` 的极端加权**，改为 `anime coloring, anime screencap, official art, smooth skin, sharp focus, (clean lines:1.1~1.15)`，LoRA 权重取 **`0.6`**，可在提锐线稿与明暗层次的同时保住柔和手绘感。
+   - **画幅细节预算律（2026-11-16 实证）**：同一配置下，竖版 `3:4` 正面全身（人物占比高）原生衣物蕾丝与褶皱细节明显高于 `16:9` 宽屏远景；宽屏大场景需要更强衣物材质时，推荐配合网页 GPT 单轮局部衣物精修（见 [PX-20261116-KASUGANO-SORA-WORKFLOW](../experiments/cases/PX-20261116-KASUGANO-SORA-WORKFLOW.md)）。
 
 ### Palette
 
@@ -302,7 +306,7 @@ Wide 16:9 landscape composition, a balanced view of the character and the expans
 
 - Tsubaki.3 Flash 与其他版本的实际差异。
 - 高级设置展开后的完整项目、Seed 随机机制。
-- 各模式是否提供负向提示词、参考图强度、面部修复、HiRes。
+- 其他子模式是否提供负向提示词、参考图强度或面部修复（`Tsubaki.3` 已于 2026-11-16 由用户确认无内置高清放大 / HiRes 功能）。
 - 品质标签的具体选项和增益。
 - Color Palette 当前入口。
 - Azure 的有效标签拼写。

@@ -1,0 +1,16 @@
+# 2026-11-17 Tsubaki.3 十位画师单变量盲测共用提示词
+# 使用时将 <ARTIST_TAG> 替换为以下 10 项之一：
+# 1. artist: shiromochi sakura
+# 2. artist: mishima kurone
+# 3. artist: norigure18
+# 4. artist: kumasteam
+# 5. artist: hokori sakuni
+# 6. artist: hwansang
+# 7. artist: keihh
+# 8. artist: zero (miraichizu)
+# 9. artist: kurono mitsuki
+# 10. artist: fymrie
+
+<ARTIST_TAG>, 1girl, solo, cowboy shot, straight-on eye-level view, standing near a sunlit wooden balcony railing, gentle breeze.
+
+Original anime girl with waist-length soft chestnut-brown hair, airy bangs, clear amber eyes, and a calm gentle smile. She wears a neat white collared blouse with a navy ribbon bow, a pleated dark blue skirt, and a light beige knit cardigan worn open over her shoulders. Soft late-afternoon daylight illuminating her face and hair, clean background with blurred trees and blue sky, high quality, sharp focus, no extra characters, no text.

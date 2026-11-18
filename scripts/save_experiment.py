@@ -75,13 +75,15 @@ def run_git(repo: Path, args: list[str]) -> subprocess.CompletedProcess[str]:
 def write_prompt(repo: Path, experiment_id: str, suffix: str, text: str) -> str:
     if not text:
         return ""
-    path = repo / "experiments" / "prompts" / f"{experiment_id}.{suffix}.txt"
+    path = repo / "cases" / "prompts" / f"{experiment_id}.{suffix}.txt"
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text + "\n", encoding="utf-8")
     return path.relative_to(repo).as_posix()
 
 
 def write_case(repo: Path, experiment_id: str, args: argparse.Namespace, row: dict[str, str]) -> Path:
-    path = repo / "experiments" / "cases" / f"{experiment_id}.md"
+    path = repo / "cases" / args.category / f"{experiment_id}.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
     body = f"""# {experiment_id}
 
 ## 基本信息
@@ -170,6 +172,12 @@ def main() -> int:
     )
     parser.add_argument("--evidence", default="", help="Comma-separated relative/external paths; files are not uploaded")
     parser.add_argument("--case-notes", default="")
+    parser.add_argument(
+        "--category",
+        default="character-workflows",
+        choices=["artist-benchmarks", "lora-styles", "character-workflows", "redraw-and-edits"],
+        help="Target case subdirectory under cases/",
+    )
     parser.add_argument("--commit", action="store_true", help="Commit only this experiment's files")
     parser.add_argument("--push", action="store_true", help="Push after commit; implies --commit")
     args = parser.parse_args()
@@ -209,7 +217,7 @@ def main() -> int:
             "skill_version": skill_version,
         }
         case_path = write_case(repo, experiment_id, args, row)
-        csv_path = repo / "experiments" / "experiment-log.csv"
+        csv_path = repo / "cases" / "experiment-log.csv"
 
         with csv_path.open("a", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(handle, fieldnames=CSV_HEADER)

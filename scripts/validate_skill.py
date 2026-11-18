@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
-"""Static validation for the pixai-master skill package."""
+"""Static validation for the refactored pixai-master skill package."""
 
 from __future__ import annotations
 
 import csv
-import hashlib
 import re
 import sys
 from pathlib import Path
@@ -18,65 +17,26 @@ if hasattr(sys.stdout, "reconfigure"):
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 
 REQUIRED_FILES = [
-    "workflows/pixel-rpg-character.md",
-    "references/pixel-rpg-prompts.md",
-    "experiments/cases/PX-20261022-ELAINA-PIXEL-SPRITES.md",
     "SKILL.md",
     "README.md",
-    "CHANGELOG.md",
     "VERSION",
     ".gitignore",
     ".gitattributes",
-    "MULTI_PC_SETUP.md",
-    "GITHUB_SYNC.md",
-    "GITHUB_SYNC_TEST_RESULTS.md",
     "agents/openai.yaml",
     ".github/workflows/validate.yml",
     ".github/pull_request_template.md",
-    "references/source-manual.md",
-    "references/source-manual.sha256",
-    "references/source-index.md",
-    "references/model-selection.md",
-    "references/haruka-v2.md",
-    "references/tsubaki3.md",
-    "references/whole-image-redraw.md",
-    "references/prompt-engineering.md",
-    "references/prompt-expansion.md",
-    "references/reference-and-editing.md",
-    "references/style-and-lora.md",
-    "references/troubleshooting.md",
-    "workflows/rpg-story-cg.md",
-    "workflows/character-portrait.md",
-    "workflows/expression-edit.md",
-    "workflows/reference-image-edit.md",
-    "workflows/style-consistency.md",
-    "references/negative-prompt-defaults.md",
-    "characters/lydia.md",
-    "workflows/whole-image-redraw.md",
-    "workflows/image-diagnosis.md",
-    "workflows/experiment-and-review.md",
-    "characters/_template.md",
-    "characters/elaina.md",
-    "characters/nino.md",
-    "experiments/README.md",
-    "experiments/experiment-log.csv",
-    "experiments/lessons-learned.md",
-    "experiments/cases/_case-template.md",
-    "experiments/prompts/README.md",
-    "experiments/evidence/README.md",
-    "experiments/whole-redraw/README.md",
-    "experiments/whole-redraw/_case-template.md",
-    "evals/test-cases.md",
-    "evals/rubric.md",
-    "evals/test-results.md",
-    "evals/independent/README.md",
-    "evals/independent/TC-01.md",
-    "evals/independent/TC-02.md",
-    "evals/independent/TC-04.md",
-    "assets/output-template.md",
-    "assets/prompt-record-template.md",
+    "references/models-and-redraw.md",
+    "references/artist-strings.md",
+    "references/loras-and-recipes.md",
+    "references/prompt-writing-and-workflows.md",
+    "references/gpt-assist.md",
+    "references/characters.md",
+    "cases/README.md",
+    "cases/experiment-log.csv",
+    "cases/_case-template.md",
     "scripts/validate_skill.py",
     "scripts/sync_skill.py",
+    "scripts/sync_gdrive.py",
     "scripts/save_experiment.py",
     "scripts/test_sync_safety.py",
 ]
@@ -161,40 +121,32 @@ def check_skill_metadata(errors: list[str]) -> None:
 
 def check_version(errors: list[str]) -> None:
     version = (SKILL_ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    if version != "0.1.14":
-        fail(f"VERSION 应为 0.1.14，实际为 {version}", errors)
+    if not re.match(r"^\d+\.\d+\.\d+$", version):
+        fail(f"VERSION 格式无效: {version}", errors)
     else:
         ok(f"VERSION = {version}")
 
 
 def check_experiment_csv(errors: list[str]) -> None:
-    path = SKILL_ROOT / "experiments/experiment-log.csv"
+    path = SKILL_ROOT / "cases/experiment-log.csv"
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.reader(handle))
     if not rows:
-        fail("experiment-log.csv 为空，缺少表头", errors)
+        fail("cases/experiment-log.csv 为空，缺少表头", errors)
         return
     if rows[0] != EXPECTED_CSV_HEADER:
-        fail("experiment-log.csv 表头与 v0.1.1 规范不一致", errors)
+        fail("cases/experiment-log.csv 表头与规范不一致", errors)
         print("  actual: " + ",".join(rows[0]))
     else:
-        ok("experiment-log.csv 表头结构有效")
-
-
-def check_source_manual(errors: list[str]) -> None:
-    manual = SKILL_ROOT / "references/source-manual.md"
-    checksum_path = SKILL_ROOT / "references/source-manual.sha256"
-    expected = checksum_path.read_text(encoding="utf-8").strip().split()[0].lower()
-    actual = hashlib.sha256(manual.read_bytes()).hexdigest()
-    if expected != actual:
-        fail("source-manual.md 校验和不匹配；原始手册可能被修改", errors)
-    else:
-        ok("source-manual.md 校验和匹配")
+        ok("cases/experiment-log.csv 表头结构有效")
 
 
 def check_relative_links(errors: list[str]) -> None:
     bad: list[str] = []
+    evidence_dir = (SKILL_ROOT / "cases" / "evidence").resolve()
     for path in SKILL_ROOT.rglob("*.md"):
+        if ".git" in path.parts:
+            continue
         text = strip_fenced_code(path.read_text(encoding="utf-8"))
         for match in re.finditer(r"\[[^\]]+\]\(([^)]+)\)", text):
             raw = match.group(1).strip()
@@ -208,9 +160,8 @@ def check_relative_links(errors: list[str]) -> None:
                 continue
             target = unquote(parsed.path)
             resolved = (path.parent / target).resolve()
-            evidence_dir = (SKILL_ROOT / "experiments" / "evidence").resolve()
-            if resolved.is_relative_to(evidence_dir) and resolved != evidence_dir / "README.md":
-                # experiments/evidence/* is gitignored and stays local outside Git
+            if resolved.is_relative_to(evidence_dir) and resolved.suffix.lower() in {".jpg", ".png", ".jpeg", ".webp"}:
+                # evidence images are gitignored and stay local outside Git
                 continue
             if not resolved.exists():
                 bad.append(f"{path.relative_to(SKILL_ROOT)} -> {raw}")
@@ -224,7 +175,7 @@ def check_relative_links(errors: list[str]) -> None:
 def check_no_absolute_user_paths(errors: list[str]) -> None:
     bad: list[str] = []
     for path in SKILL_ROOT.rglob("*"):
-        if not path.is_file() or path.suffix.lower() not in {".md", ".csv", ".yaml"}:
+        if ".git" in path.parts or not path.is_file() or path.suffix.lower() not in {".md", ".csv", ".yaml"}:
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         if re.search(r"C:\\Users\\|/Users/", text):
@@ -235,24 +186,23 @@ def check_no_absolute_user_paths(errors: list[str]) -> None:
         ok("未发现机器专属绝对路径")
 
 
-def check_unique_reference_rule(errors: list[str]) -> None:
+def check_no_pixel_leftovers(errors: list[str]) -> None:
+    leftovers = [
+        p for p in SKILL_ROOT.rglob("*")
+        if ".git" not in p.parts and p.is_file() and "pixel" in p.name.lower()
+    ]
+    if leftovers:
+        fail("Skill 内仍残留像素文件: " + ", ".join(str(p.relative_to(SKILL_ROOT)) for p in leftovers), errors)
+    else:
+        ok("已确认无像素残留文件")
+
+
+def check_core_rules(errors: list[str]) -> None:
     skill_text = (SKILL_ROOT / "SKILL.md").read_text(encoding="utf-8")
-    if "不得固定" not in skill_text:
+    if "严禁擅自固定编号含义" not in skill_text:
         fail("SKILL.md 未声明参考图用途不得固定分配", errors)
     else:
-        ok("参考图用途为动态规则")
-
-    dynamic_files = [
-        "references/reference-and-editing.md",
-        "workflows/reference-image-edit.md",
-        "characters/_template.md",
-        "characters/elaina.md",
-        "characters/nino.md",
-    ]
-    for rel in dynamic_files:
-        text = (SKILL_ROOT / rel).read_text(encoding="utf-8")
-        if "待用户指定" not in text:
-            fail(f"{rel} 未保留动态参考图职责占位", errors)
+        ok("核心规则检查通过")
 
 
 def main() -> int:
@@ -262,10 +212,10 @@ def main() -> int:
     check_skill_metadata(errors)
     check_version(errors)
     check_experiment_csv(errors)
-    check_source_manual(errors)
     check_relative_links(errors)
     check_no_absolute_user_paths(errors)
-    check_unique_reference_rule(errors)
+    check_no_pixel_leftovers(errors)
+    check_core_rules(errors)
 
     if errors:
         print(f"\nFAILED: {len(errors)} issue(s)")

@@ -219,23 +219,43 @@ def command_sync(repo: Path, remote: str, branch: str) -> int:
     return 0
 
 
+def maybe_sync_gdrive(repo: Path, enabled: bool) -> None:
+    if not enabled:
+        return
+    gdrive_script = repo / "scripts" / "sync_gdrive.py"
+    if not gdrive_script.is_file():
+        return
+    print("== Google Drive 核心文档同步 ==")
+    subprocess.run([sys.executable, str(gdrive_script)], check=False)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="PixAI Master safe Git synchronization")
-    parser.add_argument("command", choices=["status", "pull", "push", "sync"])
+    parser.add_argument("command", choices=["status", "pull", "push", "sync", "gdrive"])
     parser.add_argument("--repo", help="Git repository path; defaults to this skill directory")
     parser.add_argument("--remote", default="origin")
     parser.add_argument("--branch", default="main")
+    parser.add_argument("--no-gdrive", action="store_true", help="Skip syncing core files to Google Drive")
     args = parser.parse_args()
 
     try:
         repo = resolve_repo(args.repo)
+        if args.command == "gdrive":
+            maybe_sync_gdrive(repo, True)
+            return 0
         if args.command == "status":
             return command_status(repo, args.remote, args.branch)
         if args.command == "pull":
-            return command_pull(repo, args.remote, args.branch)
+            rc = command_pull(repo, args.remote, args.branch)
+            maybe_sync_gdrive(repo, not args.no_gdrive)
+            return rc
         if args.command == "push":
-            return command_push(repo, args.remote, args.branch)
-        return command_sync(repo, args.remote, args.branch)
+            rc = command_push(repo, args.remote, args.branch)
+            maybe_sync_gdrive(repo, not args.no_gdrive)
+            return rc
+        rc = command_sync(repo, args.remote, args.branch)
+        maybe_sync_gdrive(repo, not args.no_gdrive)
+        return rc
     except GitError as exc:
         print(f"\nSYNC_STOP: {exc}")
         print("未执行 force push，未静默覆盖本地或远程数据。")

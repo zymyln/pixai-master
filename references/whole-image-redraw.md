@@ -91,6 +91,21 @@ strength: 未从该轮完整截图确认，请勿填猜测值
 
 另一次界面截图的 `強度 = 0.6`、`創意影響 = 0.63`、`結構保留程度 = 0`、`保留時長 = 0`、`匹配原圖色彩 = 开`，属于**另一轮配置**，不要合并成同一组。`[UI]`
 
+2026-11-18 双人 16:9 膝枕 CG 多轮实测新增一组**「保结构换画风」工作起点**（[PX-20261118-WHOLE-REDRAW-LAPPING-CG](../experiments/whole-redraw/PX-20261118-WHOLE-REDRAW-LAPPING-CG.md)）`[OBS]`/`[HEURISTIC]`：
+
+```yaml
+mode: 自訂
+strength: 0.70  # 0.60 保闭眼与神态但换风较克制；0.80 彻底换风但易改写闭眼为睁眼；0.70 为甜蜜点
+creative_influence: 0.60
+structure_preservation: true
+structure_preservation_level: 0.50
+preservation_duration: 0.40
+match_original_colors: false
+```
+
+- 在该组配置下，`artist: eufoniuz`、`eufoniuz:0.95 + keihh:0.65` 与 `tomose shunsaku` 均成功剥离原图 GPT 碎发丝并稳住双腿与手部结构。
+- 若画面含**强设定固定道具或水平透视道路**（如紫色封印石、直石板路）需背景零像素变动，优先改用画布 **「局部重繪」** 只遮罩人物（`羽化 = 8`、`強度 = 0.45`），不要硬跑整图重绘或 `@image1`。
+
 ## 4. 标准操作流程
 
 1. **选底图**：优先用原始、姿态与构图较好的版本；反复用上轮输出接力可能累积设计漂移。

@@ -1,0 +1,22 @@
+# 2026-11-18 PixAI 画布「整圖重繪」双人膝枕 CG 换画风测试（自訂：強度 0.7 / 創意影響 0.6 / 結構保留 0.5 / 保留時長 0.4 / 匹配原圖色彩 关）
+# 可替换主画风标签：<STYLE_HEADER>
+# - 单挂 eufoniuz（最稳清澈动画赛璐璐）: artist: eufoniuz, anime style, cel shading, clean lineart
+# - 双画师 eufoniuz + keihh（柔和空气电影感）: (artist: eufoniuz:0.95) and (artist: keihh:0.65), clean delicate lineart, soft cel shading, luminous atmospheric light
+# - 实教轻小说风: artist: tomose shunsaku
+
+Redraw the entire image in the clean, crisp Japanese anime film and TV animation cel-shaded style of <STYLE_HEADER>.
+
+PRESERVE:
+- the exact 16:9 composition beneath the sunlit tree trunk on the left, open green grassy meadow, and bright blue sky with white clouds on the right
+- Character A (pastel pink hair with braided sidelock, purple eyes gazing gently down, cream ruffled blouse with brown ribbons, mauve skirt, brown lace-up shoes) sitting leaning against the tree with her right hand on the grass behind her and her left hand resting softly on Elaina's shoulder
+- Character B (Elaina with ash-silver hair and twin braids, peacefully closed eyes, wide-brimmed dark witch hat with pink band and gold medallion, white jabot with blue gem brooch, dark gold-trimmed robe with blue cuffs, pleated skirt, dark buckled boots) lying flat on her back with her head resting on Character A's lap, left arm extended on the grass, and both legs lying completely straight and parallel to the right
+
+CHANGE:
+- linework: crisp, uniform, clean 2D anime production lineart without painterly fuzziness
+- hair and skin: clean, well-defined cel-shaded anime hair locks with clear two-tone shadow shapes and bright crisp highlights, expressive clean anime eyes, and smooth flat-to-two-layer cel shading on skin and clothing
+- lighting and atmosphere: clear, vibrant Japanese anime background art for the tree bark, sunlit leaves, grass meadow, and summer clouds with cohesive anime color harmony
+
+Do not introduce:
+- new outfit designs or extra accessories
+- bent or twisted leg positions
+- extra characters, camera UI, or lettering

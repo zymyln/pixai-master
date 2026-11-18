@@ -1,0 +1,7 @@
+# 2026-11-18 Tsubaki.3 Flash 单变量 A/B 对照：azuru vs azuuru
+# A 组：<ARTIST_TAG> = artist: azuru（实测无效，退回底模默认）
+# B 组：<ARTIST_TAG> = artist: azuuru（实测有效，100% 唤醒あずーる原作轻小说水彩插画风）
+
+<ARTIST_TAG>, elaina (majo no tabitabi), 1girl, solo, upper body portrait, straight-on eye-level view.
+
+Elaina with ash-silver hair, braided sidelock tied with a small pink ribbon, neat bangs, purple eyes with clear highlights, and a calm gentle knowing smile. She wears her wide-brimmed dark witch hat with a woven pink band and gold medallion, white ruffled blouse, yellow collar ribbon bow, and dark purple robe with gold shoulder embroidery. Soft natural daylight in a quiet European town street, blurred background, no extra characters, no text.

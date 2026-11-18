@@ -214,7 +214,7 @@ artist: 92M, artist: yoneyama mai, artist: mika pikazo, artist: nanoka-san
 | **Mika Pikazo**<br>`artist: mika pikazo` | 极端高饱和波普撞色（荧光红/黄/蓝）、多色层级虹膜、街头涂鸦感 | 赛博朋克、街头潮流机能风、元气自信少女、徽章/贴纸/泡泡糖 | 个人风格极强，需注意角色原设服饰与发带是否被画师习惯带偏；DiT.3 架构改词需重新抽卡 |
 | **sincos**<br>`artist: sincos` | 通透漫反射空气感、柔和清澈光影、写实质感（制服布料、木地板反光） | 校园 JK、水手服/衬衫、安静内敛日常漫、青春怀旧叙事 | 单画师容易生成呆滞侧面立正站姿；必须注入靠窗回眸与金色黄昏斜射逆光破局，建议权重 `1.15` |
 | **Rouka**<br>`artist: rouka (akatyann)` | 极致少女萌感（Moe Appeal）、横跨鼻梁的软糯通透腮红、水灵大眼 | 日系轻小说彩插、温馨日常私服（毛衣开衫）、纯情治愈系 | Danbooru 消歧义必须带括号 `rouka (akatyann)`；脱帽时容易将角色幼态化洗脑，需补足呆毛/小细辫/尖下巴特征 |
-| **Azure**<br>`artist: azuru` | 空灵淡雅轻小说仙气、细腻水彩微风发丝、《魔女之旅》官方原案 | 原作插画还原、淡雅水彩奇幻风、端庄秀丽角色 | 与客席画师搭配时建议设为主导（权重 `1.0` 或更高），将客席萌系画师降为 `0.8` 辅助润色 |
+| **Azure**<br>`artist: azuuru` | 空灵淡雅轻小说仙气、细腻水彩微风发丝、《魔女之旅》官方原案 | 原作插画还原、淡雅水彩奇幻风、端庄秀丽角色 | **2026-11-18 A/B 实测确认权威写法为双 u 的 `azuuru`**（旧写法 `azuru` 几乎不被 Tsubaki.3 识别）；与客席画师搭配时建议设为主导（权重 `1.0` 或更高），将客席萌系画师降为 `0.8` 辅助润色 |
 | **Kantoku**<br>`artist: kantoku` | 经典 2010 年代老式 Galgame 视觉小说 CG、通透水润光泽 | 经典夏日校服、红黑苏格兰格子裙、木长椅、树荫斑驳碎光 | 监督灵魂三要素高稳定复现：格子百褶裙、光影空气感、以及一只脚微翘悬鞋小动作（`loosely dangling from foot`） |
 | **Jyt**<br>`artist: jyt` | “动态壁纸区常客”（二次元绝缘体）、清透干净无油腻感、薄荷糖果色 | 露台冷饮、元气夏装、Wallpaper Engine 唯美壁纸级插画 | 权威标签为 `artist: jyt`；搭配 `vibrant candy color palette, soft translucent lighting` 能激发出极佳的棉花糖渐变发色 |
 | **Mochizuki Shiina**<br>`artist: mochizuki_shiina` | 商业手游活动 / 抽卡级 CG 质感、清澈宝石蓝天、薰衣草发丝反光与强轮廓光 | 16:9 宏大剧情 CG、奇幻高空/逆光特写 | 单挂 `@image1` 重绘时对非对称手部姿势保真度极高，画面商业感极强；若需更贴近原作轻小说脸型，可与原作画师混配 |

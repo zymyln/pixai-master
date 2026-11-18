@@ -95,7 +95,7 @@ Known failures / limitations: 真实出图未验证；具体服装和配饰待�
 - 已选历史构图：Haruka v2 的 V4.2 左下图，用户认可骑乘姿态和风景层次。
 - Haruka V5.0–V5.3 的局部实验没有达到用户期望的明显画风转变；这只是本项目条件下的观察，不是通用结论。
 - Tsubaki.3 第一轮模板见 [tsubaki3.md](../references/tsubaki3.md)，尚未经过真实出图验证。
-- Azure 画师标签候选拼写未验证；不得把 `artist: azure` 或 `artist: azuru` 写成已确认有效。
+- Azure 画师标签已于 2026-11-18 A/B 单变量实测确认有效拼写为 **`artist: azuuru`**（双 u）；旧候选 `azuru` 几乎不被 `Tsubaki.3 Flash` 识别。
 - 若使用 V4.2 构图图，必须先让用户指定 `@imageN` 的职责，再写 PRESERVE 和 CHANGE。
 
 ## 关联实验案例

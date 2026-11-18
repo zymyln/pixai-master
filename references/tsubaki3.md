@@ -197,7 +197,7 @@ artist: yoneyama mai
 - 先测一个画师，再讨论组合。
 - 有效拼写、别名、模型版本和观察结果要写入实验记录。
 
-《魔女之旅》目标插画师为 **あずーる（Azure）**。`artist: azure`、`artist: azuru` 等只是候选拼写，当前资料没有验证哪个有效。`[H]`
+《魔女之旅》目标插画师为 **あずーる（Azure）**。**2026-11-18 A/B 单变量对照已实测确认：唯一权威有效标签为 `artist: azuuru`（双 u）** `[V]`；旧候选拼写 `artist: azuru` 在 `Tsubaki.3 Flash` 上几乎不被识别，仅保留于历史案例溯源，不再作为现行写法（见 [PX-20261118-AZURU-VS-AZUURU-AB](../experiments/cases/PX-20261118-AZURU-VS-AZUURU-AB.md)）。
 
 #### 已实测有效的画师标签（2026-11-15）`[V]`
 
@@ -309,7 +309,7 @@ Wide 16:9 landscape composition, a balanced view of the character and the expans
 - 其他子模式是否提供负向提示词、参考图强度或面部修复（`Tsubaki.3` 已于 2026-11-16 由用户确认无内置高清放大 / HiRes 功能）。
 - 品质标签的具体选项和增益。
 - Color Palette 当前入口。
-- Azure 的有效标签拼写。
+- Azure 的有效标签拼写：已于 2026-11-18 A/B 实测解决，确认为 `artist: azuuru`（`azuru` 无效）。`[V]`
 - 参考图对构图和画风的实际约束程度、支持数量。
 - 兼容 Tsubaki LoRA 的模型卡、推荐权重和触发词。
 - Recipe 与画师标签的叠加结果。

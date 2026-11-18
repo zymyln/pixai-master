@@ -6,7 +6,7 @@
 
 | 分类目录 | 内容说明 | 数量 |
 | --- | --- | --- |
-| [artist-benchmarks/](artist-benchmarks/) | 画师标签单变量盲测、画师串候选池与拼写对照（如 `azuuru` vs `azuru`） | 11 篇 |
+| [artist-benchmarks/](artist-benchmarks/) | 画师标签单变量盲测、画师串候选池与拼写对照（如 `azuuru` vs `azuru`） | 12 篇 |
 | [lora-styles/](lora-styles/) | DiT.3 / SDXL 风格 LoRA、双 LoRA 配比与去风格词纯化实测 | 6 篇 |
 | [character-workflows/](character-workflows/) | 角色立绘造型、RPG CG、三段式 CG 管线与跨图画风迁移案例 | 11 篇 |
 | [redraw-and-edits/](redraw-and-edits/) | 画布「整圖重繪」与「局部重繪」实测案例 | 1 篇 |

@@ -58,6 +58,7 @@
 | `artist: kumasteam` | 干净利落的现代赛璐璐轮廓线、清晰裙褶分块、沉静眼型 | 日系校园赛璐璐、游戏标准立绘 | 结构稳定、耐看 |
 | `artist: norigure18` | 极工整清晰的均匀线条、干净哑光暖阳平涂明暗 | 现代日系条漫/清新立绘、局部重绘洗画风 | 线条辨识度极高；局部重绘 `azuru:1.0 + norigure18:0.85` 实测有效 |
 | `artist: muririn` + `artist: kobuichi` | **柚子社（Yuzusoft）官方双原画师**；清透彩线稿与柔和眉眼 | 废萌/Galgame 立绘与 CG | 在原七海实战与 `ゆずソフト-Style` LoRA(0.45) 黄金搭配：`artist: muririn:1.05, artist: kobuichi:1.0` |
+| `artist: utsunomiya tsumire` | **宇都宮つみれ（まどそふと / 和泉妃爱画风）**；甜美废萌 Galgame 立绘与游戏 CG 质感 | 废萌 Galgame 立绘、和泉妃爱风 CG、甜美日常美少女 | 2026-11-18 用户实测确认可用，可复刻和泉妃爱游戏画风；跨角色混配时如遇画风抢戏可适度降权至 `0.75~0.85` |
 
 ### C. 强个性萌系 / 写实青春 / 潮流壁纸系
 

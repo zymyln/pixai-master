@@ -1,11 +1,11 @@
 # PixAI Master
 
-专为 **PixAI 生图** 与 **游戏开发素材产出**（立绘、剧情 CG、画风统一与重绘精修）整理的精简 Skill，同时明确网页 GPT 仅作前期找构图与二次小幅修图辅助。
+专为 **PixAI 生图** 与 **游戏开发素材产出**（立绘、剧情 CG、画风统一与重绘精修）整理的精简 Skill，同时明确网页 GPT 仅作前期找构图与二次小幅修图辅助。当前主力模型为 **Tsubaki 3.5 / 3.5 Flash**（日常主力 `3.5 Flash`），旧版 `Tsubaki.3` 保留为历史兼容参考。
 
 ## 核心文档结构（共 7 份，可直接同步至 Google Drive / Gemini 网页端技能）
 
 - [SKILL.md](SKILL.md)：总控入口、硬约束、标准输出模板与模块路由
-- [references/models-and-redraw.md](references/models-and-redraw.md)：`Tsubaki.3 / 3 Flash`、`Haruka v2` 与独立「垫图重绘（局部/整图）」总览
+- [references/models-and-redraw.md](references/models-and-redraw.md)：`Tsubaki 3.5 / 3.5 Flash`、`Haruka v2` 与独立「垫图重绘（局部/整图）」总览
 - [references/artist-strings.md](references/artist-strings.md)：独立画师串词库（通用 `artist:` 格式、已实测档案与避坑法则）
 - [references/loras-and-recipes.md](references/loras-and-recipes.md)：独立 LoRA 与 Recipe 库（DiT.3 / SDXL 兼容清单与双 LoRA 配比）
 - [references/prompt-writing-and-workflows.md](references/prompt-writing-and-workflows.md)：提示词写法、12 组画风积木、Haruka 默认负面词、工作流与诊断排错

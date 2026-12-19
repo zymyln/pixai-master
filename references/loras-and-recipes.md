@@ -1,15 +1,17 @@
 # LoRA 与 Recipe 独立指南
 
-LoRA 与 Recipe 是扩展画风、角色与局部精度的核心插件，**`Tsubaki.3` 与 `Haruka v2` 均支持**，但底层架构严格隔离，不可混用。
+LoRA 与 Recipe 是扩展画风、角色与局部精度的核心插件，**`Tsubaki 3.5` 与 `Haruka v2` 均支持**，但底层架构严格隔离，不可混用。
+
+> **兼容性备注**：原有基于 `Tsubaki.3` 沉淀的 DiT.3 LoRA 在 `Tsubaki 3.5` 上基本全部通用；如手感略有偏差，仅需微调权重即可，无需推翻重测。
 
 ---
 
 ## 一、LoRA 通用铁律
 
 1. **架构严格匹配**：
-   - `Tsubaki.3` 只能加载兼容列表中的 **DiT.3 架构**（或标注兼容 `DiT.3`）LoRA；面板明确判为不相容的 `Pony XL` / 纯 `SDXL` LoRA（如 `Pony XL - Elaina`、`Detailed anime style - SDXL pony`）禁止推荐给 `Tsubaki.3`。
+   - `Tsubaki 3.5`（含 `3.5 Flash`）只能加载兼容列表中的 **DiT.3 架构**（或标注兼容 `DiT.3`）LoRA；面板明确判为不相容的 `Pony XL` / 纯 `SDXL` LoRA（如 `Pony XL - Elaina`、`Detailed anime style - SDXL pony`）禁止推荐给 `Tsubaki 3.5`。
    - `Haruka v2` 使用 **SDXL 生态** LoRA。
-2. **与 `@image` 的边界（Tsubaki.3）**：当前面板下，**开启 `@image` 参考图时无法同时使用外置 LoRA**（二选一）。
+2. **与 `@image` 的边界（Tsubaki 3.5）**：当前面板下，**开启 `@image` 参考图时无法同时使用外置 LoRA**（二选一）。
 3. **权重与叠加原则**：
    - 先裸跑基准，再单加 1 个 LoRA，确认触发词与模型卡推荐值（模型卡推荐 > 默认 `0.7` 起调）。
    - 多 LoRA 总权重尽量控制在 `1.2` 以内；两个角色 LoRA 极易混脸，不建议叠加。
@@ -18,13 +20,13 @@ LoRA 与 Recipe 是扩展画风、角色与局部精度的核心插件，**`Tsub
    - **局部特化 Detailer（`0.4`）**：仅补充眼眸多层高光或边缘细节，低权不抢脸部和衣物线稿。
 5. **风格纯化减法原则（Prompt Reduction）**：
    - 挂强风格 LoRA（如 `aes_Stylemix`）时，**删掉底模向 IP 风格词**（如 `honkai star rail art`、`game cg`），只留角色本体特征，避免底模平滑风与 LoRA 手绘笔触打架变油腻。
-6. **中远景防发糊**：角色/立绘向 LoRA 缺乏现代室内家具数据，中远景易把背景家具画糊。应对：① 将主风格 LoRA 降至 `0.6`；② 叠加 `*Ultimate Detailer*`（`0.4~0.5`）；③ 若用 `Tsubaki.3` 且无 HiRes，可交由 GPT 单轮精修衣物纹理。
+6. **中远景防发糊**：角色/立绘向 LoRA 缺乏现代室内家具数据，中远景易把背景家具画糊。应对：① 将主风格 LoRA 降至 `0.6`；② 叠加 `*Ultimate Detailer*`（`0.4~0.5`）；③ 若用 `Tsubaki 3.5` 且无 HiRes，可交由 GPT 单轮精修衣物纹理。
 
 ---
 
 ## 二、已实测 LoRA 清单
 
-### 1. Tsubaki.3（DiT.3 兼容）
+### 1. Tsubaki 3.5（DiT.3 兼容；旧版 Tsubaki.3 沉淀通用）
 
 | LoRA 名称 | 架构 | 触发词 | 推荐权重 | 风格特长与实战避坑 |
 | --- | --- | --- | --- | --- |
@@ -45,7 +47,7 @@ LoRA 与 Recipe 是扩展画风、角色与局部精度的核心插件，**`Tsub
 
 ## 三、Recipe 使用指南
 
-Recipe 相当于平台封装好的一键风格预设，**`Tsubaki.3` 与 `Haruka v2` 均提供**。
+Recipe 相当于平台封装好的一键风格预设，**`Tsubaki 3.5` 与 `Haruka v2` 均提供**。
 
 - **使用守则**：
   1. 先看面板标注的适用模型与分类，确认与当前所选模型一致。

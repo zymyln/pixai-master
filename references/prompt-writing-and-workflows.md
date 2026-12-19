@@ -14,7 +14,7 @@
   - **发丝遮单眼**：用物理因果写（`subtle melancholic breeze sweeps her bangs across her face, naturally covering and shadowing her left eye, leaving only her right eye visible`），避免畸形独眼。
   - **坐姿防瘫倒**：避免盲用 `medium-wide shot` 诱发俯视监控视角；优先 `cowboy shot` + `strictly horizontal eye-level camera shot` + `seated upright`。
 - **光线因果**：写清光源方向、色温、强弱、受光面、阴影面与反射（不要只写 `beautiful lighting`）。
-- **用肯定句代替“不要”**（尤其适用于无独立负面词的 `Tsubaki.3`）：不写 `no plush`，改用双手动作占满接触点；不写 `no second light`，改写 `the single chandelier is the only light source`。
+- **用肯定句代替“不要”**（尤其适用于无独立负面词的 `Tsubaki 3.5`）：不写 `no plush`，改用双手动作占满接触点；不写 `no second light`，改写 `the single chandelier is the only light source`。
 - **画幅细节预算律**：相同配置下，`3:4` 竖版全身的衣物蕾丝与褶皱精度明显高于 `16:9` 宽屏远景；宽屏远景衣物细节偏素时，可结合 GPT 单轮局部材质精修补足。
 - **文字设计**：能用英文优先英文；使用 `title:「...」`、`subtitle:「...」`、`caption:「...」`，写清位置与载体。
 
@@ -30,6 +30,13 @@
 | 视角冲突 | `from side` + 完整正脸 | 改为 3/4 侧脸或正面 |
 | 光线冲突 | 无影平光 + 强方向逆光 | 只保留一个主光源 |
 | 风格冲突 | 平涂、3D、厚涂同时作主风格 | 只保留一个主风格 |
+
+### 4. Tsubaki 3.5 多格漫画分镜与文字规范
+
+- **模式**：使用 `Default` 模式。
+- **分格与气泡**：写清各格比例与气泡锚点（气泡归属哪一格/哪个角色），不规则分格按实际宽高比例描述。
+- **气泡文字**：单气泡短句化；高笔画汉字改平假名防糊字；必要时留白防气泡串格。
+- **纠偏**：文本偶发细微瑕疵，需外部人工纠偏。
 
 ---
 
@@ -61,7 +68,7 @@ clean lineart, crisp shadow edges, Thin line drawing, please make the inner line
 
 ## 三、Haruka v2 完整默认负面词基线
 
-> **仅用于支持负面提示词的模型/入口（如 Haruka v2、画布重绘等支持项）；`Tsubaki.3` 不交付独立负面词块。** 输出时先剔除与本轮目标直接冲突的词（如要求纯色底时删 `simple background`、要求素描时删 `sketch`），给出可直接整段替换的完整英文串。
+> **仅用于支持负面提示词的模型/入口（如 Haruka v2、画布重绘等支持项）；`Tsubaki 3.5` 不交付独立负面词块。** 输出时先剔除与本轮目标直接冲突的词（如要求纯色底时删 `simple background`、要求素描时删 `sketch`），给出可直接整段替换的完整英文串。
 
 ```text
 nsfw, worst quality, bad quality, low quality, lowres, anatomical nonsense, artistic error, bad anatomy, interlocked fingers, extra fingers, text, artist name, signature, bad feet, extra toes, ugly, poorly drawn, censor, blurry, watermark, simple background, transparent background, old, oldest, glitch, deformed, mutated, disfigured, long body, bad hands, missing fingers, extra digit, fewer digits, cropped, very displeasing, sketch, jpeg artifacts, username, censored, bar_censor, mosaic_censor, conjoined, bad ai-generated, long neck, skin blemishes, skin spots, acne, the wrong limb, error, black line, excess hands
@@ -82,9 +89,9 @@ nsfw, worst quality, bad quality, low quality, lowres, anatomical nonsense, arti
 - **设计顺序**：剧情瞬间 → 视觉中心 → 景别与人物占比 → 前/中/背景层次 → 动作与接触点 → 光源因果 → 风/动态元素 → 画风收尾。
 - **多人 CG 骨架**：每个角色必须单独命名，并写明各自位置、比例、裁切、焦点与互动遮挡关系，避免双参考图争抢同一张脸。
 - **三段式 16:9 横版 CG 管线（已实机验证）**：
-  1. **Stage 1 · 构图打底（`Tsubaki.3 Flash` · `XL` 档）**：建立 16:9 纵深构图与主光源。**远景切忌用 `M` 档**（小人脸会糊）。
+  1. **Stage 1 · 构图打底（`Tsubaki 3.5 Flash` · `XL` 档，沿用旧版 `Tsubaki.3 Flash` 实测管线）**：建立 16:9 纵深构图与主光源。**远景切忌用 `M` 档**（小人脸会糊）。
   2. **Stage 2 · 局部/解剖精修（网页 GPT · 仅限单轮）**：修准手部解剖、织物褶皱与细节完整度。严禁在 GPT 连叠多轮。
-  3. **Stage 3 · 洗去 GPT 味（`Tsubaki.3` 单挂 `@image1` + 画师串 / 或画布「整圖重繪」`自訂 0.70`）**：剥离 GPT 固定画风，回归日系 CG。若存在非对称手势（如一手后撑、一手搭膝），必须在 `PRESERVE` 中拆解写明左右手位置；构图已定型后**只挂单张 `@image1`**，严禁把两张不同角度的同主体图互撞。
+  3. **Stage 3 · 洗去 GPT 味（`Tsubaki 3.5` 单挂 `@image1` + 画师串 / 或画布「整圖重繪」`自訂 0.70`）**：剥离 GPT 固定画风，回归日系 CG。若存在非对称手势（如一手后撑、一手搭膝），必须在 `PRESERVE` 中拆解写明左右手位置；构图已定型后**只挂单张 `@image1`**，严禁把两张不同角度的同主体图互撞。
 
 ### 3. 跨角色画风统一与 `@image` 编辑
 - **参考职责表**：每次必须先列明 `@image1` / `@image2` 的实际文件来源、职责（设计来源 vs 画风标准）、保留项与改变项；绝不固定默认编号含义，绝不从画风图迁入原角色的发色/眼色/帽子。
@@ -99,7 +106,7 @@ nsfw, worst quality, bad quality, low quality, lowres, anatomical nonsense, arti
 | 观察现象 | 优先排查 | 最小修改动作 |
 | --- | --- | --- |
 | 人物不像 | 角色识别、参考图、LoRA、画师洗脑 | 补角色硬锚点（呆毛/双鬓/眼色），加角色参考或对应 LoRA，降低客席强个性画师权重 |
-| 远景脸崩 / 衣物发素 | 品质档、画幅像素占比 | `Tsubaki.3` 切 `XL` 档、拉近景别；`Haruka` 开 Face Fix；宽屏衣物交 GPT 单轮精修 |
+| 远景脸崩 / 衣物发素 | 品质档、画幅像素占比 | `Tsubaki 3.5` 切 `XL` 档、拉近景别；`Haruka` 开 Face Fix；宽屏衣物交 GPT 单轮精修 |
 | 手崩 / 姿势漂移 | 悬空无接触点、非对称未拆解 | 指定手指具体抓握/贴合接触物；在 `PRESERVE` 中拆分写明左右手各自位置；必要时局部重绘 |
 | 中远景背景/家具发糊 | 立绘向 LoRA 权重过高 | 主风格 LoRA 降至 `0.6`，或叠加 `*Ultimate Detailer*`（`0.4~0.5`） |
 | 风格过杂或发油腻 | 底模 IP 词与强风格 LoRA 冲突 | 执行 Prompt Reduction 删掉冲突 IP 风格词，回退最近叠加的一层 |

@@ -24,6 +24,7 @@ description: Generate, refine and diagnose PixAI anime illustrations and game de
 3. **画师串通用规则**：画师串本质是正面提示词内的风格 Tag，写作格式固定（`artist: 画师名`）；**经过测试的画师串默认在 Tsubaki 3.5、Haruka v2 与垫图重绘中通用**（基于 `Tsubaki.3` 沉淀的画师串与 LoRA 在 3.5 上基本全部通用）。
 4. **参考图职责不默认**：使用 `@image1`、`@image2` 时，必须按用户实际指定写清「来源文件名 → `@imageN` → 保留项 → 改变项」，严禁擅自固定编号含义。
 5. **诚实边界**：不编造未验证的参数、Seed、LoRA 效果或出图结果；未知面板项标注「以当前面板为准」。
+6. **跨代配方不直接照搬**：`Tsubaki.3 Flash` 上跑通的旧提示词 + LoRA 配方不可原封不动照搬到 `Tsubaki 3.5 Flash`（后者整体更精致、对字面词更严格）；跨代使用需参考 `references/models-and-redraw.md` 与对应案例另做调整。
 
 ---
 

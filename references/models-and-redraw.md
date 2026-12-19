@@ -78,6 +78,15 @@ CHANGE:
 - **漫画分镜**：具备可用的多格分镜控场能力，能听懂不规则分格比例与气泡归属。
 - **I2I 工具箱**：挂 `@image1` 后的工具箱本质为官方提示词预设包装，精细修改仍直接手写 `@image1`。
 
+### 4. 跨代迁移提醒（Tsubaki.3 Flash → Tsubaki 3.5 Flash）
+
+> 实测案例：[PX-20261219-TSUBAKI3-VS-35-EVERNIGHT-AES](../cases/lora-styles/PX-20261219-TSUBAKI3-VS-35-EVERNIGHT-AES.md)
+
+- 整体上 `Tsubaki 3.5 Flash` 比 `Tsubaki.3 Flash` 更精致、抛光完成度更高，对字面描述词的执行也更严格。
+- 以往在 `Tsubaki.3 Flash` 上跑通的旧提示词 + 旧 LoRA 配方（尤其依赖松弛感/雾面手绘感或靠冲突词偶然平衡的配方），不能原封不动照搬到 `3.5 Flash` 期待复刻相同气质；跨代需重新调整：清理会被字面放大的修饰词、复核预设开关、重测 LoRA 权重/词表，或按风格诉求分流回 `3 Flash`。
+- 本次观察补充：`3.5` 非 Flash 单张精修感与硬高光更强，并把 `ethereal semi-transparent veil details` 具象成头顶透明大头纱、前景右手变成黑手套；`3.5 Flash` 4/4 也将同一词具象成头顶头纱但保持裸手，旧 `3 Flash` 4/4 保持低饱和灰紫雾面与浅铅笔飞线。
+- **边界**：目前仅长夜月 `aes_Stylemix` 单例 `4v4` 对照（外加 1 张 `3.5` 非 Flash 单张观察），不代表“所有 LoRA 在 3.5 Flash 上必然失效”；未实测的 3.5 替代参数不要编造。
+
 ---
 
 ## 三、Haruka v2

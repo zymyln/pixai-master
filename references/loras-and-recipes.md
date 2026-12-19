@@ -30,7 +30,7 @@ LoRA 与 Recipe 是扩展画风、角色与局部精度的核心插件，**`Tsub
 
 | LoRA 名称 | 架构 | 触发词 | 推荐权重 | 风格特长与实战避坑 |
 | --- | --- | --- | --- | --- |
-| **`aes_Stylemix`**<br>（作者：Pyxis） | DiT.3 兼容 | `sketchy linework,` | **`0.7`** | 顶流手绘草线铅笔/墨水质感；配合二重影词组（`two shadow layers`）极佳；**需删掉冲突 IP 风格词** |
+| **`aes_Stylemix`**<br>（作者：Pyxis） | DiT.3 兼容 | `sketchy linework,` | **`0.7`** | 顶流手绘草线铅笔/墨水质感；配合二重影词组（`two shadow layers`）极佳；**需删掉冲突 IP 风格词**<br>**跨代备注（3.5）**：在 `Tsubaki 3.5 Flash / 3.5` 下以 `0.7` + 旧混写词实测，手绘草线明显减弱、观感更精致（旧 `Tsubaki.3` 结论不变）；详见 [PX-20261219-TSUBAKI3-VS-35-EVERNIGHT-AES](../cases/lora-styles/PX-20261219-TSUBAKI3-VS-35-EVERNIGHT-AES.md) |
 | **`Beautiful Eyes - Anime / Douyin Eyes`**<br>（作者：Toki） | `DiT.3 / DiT.2 / XL` | `anime eyes, douyin eyes, detailed eyes, high detail eyes, multicolored iris, detailed iris, full lashes, dark lashes,` | **`0.3 ~ 0.5`**<br>（最佳 **`0.4`**） | 眼眸器官级特化（水晶反光、多层虹膜、浓密睫毛）；作局部 Detailer 叠在 `aes_Stylemix 0.7` 上不抢线稿 |
 | **`ゆずソフト-Style`** | DiT.3 | `yuzusoft_label_detail` | **`0.45`** | 柚子社清透彩线稿与眉眼高光。**单开 0.8 易对称站桩与过曝**；实测 **`0.45` + 双画师串（`muririn:1.05, kobuichi:1.0`）** 最佳 |
 | **`Detailed Anime style`**<br>（作者：イオ） | `DiT.3 / DiT.2 / XL` | `anime coloring, anime screencap, official art, smooth skin, sharp focus, (clean lines:1.1~1.15)` | **`0.6`** | 提锐线稿与明暗层次且保留柔和手绘感。**避坑**：作者卡写 `:2.0` 极端权重照搬进 `Tsubaki.3` 会过硬，务必去掉 `:2.0` |

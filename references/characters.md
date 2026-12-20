@@ -6,14 +6,16 @@
 
 ## 1. 伊蕾娜（Elaina ·《魔女之旅》）
 
-- **定位与目标方向**：高完成度 RPG 剧情 CG 与竖版对话立绘；重点突出**紫色虹膜光泽、精致侧脸、克制微愁或沉静聪慧气质**。
+- **定位与目标方向**：高完成度 RPG 剧情 CG 与竖版对话立绘；重点突出**纯正冷调银灰长发（非粉发）、紫色虹膜光泽、16 岁少女灵动气质与克制从容神韵**。
 - **核心识别锚点（防漂移）**：
-  - 银白色长发、紫色眼眸（高光细腻）、黑/深紫宽檐魔女帽、披风/白衬衫/丝带领结、飞行扫帚（常见道具）。
-  - 脱帽日常造型需显式补足：**呆毛（`iconic curved ahoge on top of head`）+ 两鬓细麻花辫（`two thin braided sidelocks`）+ 偏修长尖下巴（`slender face, sharp chin`）**，防止被强个性画师洗脑成通用萌妹。
+  - **经典立绘定妆（2026-12-17 四姿势实测定案）**：纯正冷银灰长发（`pure cool ash-silver hair`）+ 左侧（画面右）单侧金环细发束、紫瞳、宽檐缺口黑帽（紫内衬、柔粉双道帽带、帽尖金链星坠）、深炭黑宽袖长袍（对称双层金叶刺绣披肩、暗酒红内衬、暗墨绿几何纹宽袖口）、左胸金色六芒星三滴青蓝坠胸针、TV 动画经典内搭（白衬衫、深蓝领结、三扣深灰马甲、黑百褶短裙、光腿）。
+  - **脱帽日常造型**需显式补足：**呆毛（`iconic curved ahoge on top of head`）+ 两鬓细麻花辫（`two thin braided sidelocks`）+ 偏修长尖下巴（`slender face, sharp chin`）**，防止被强个性画师洗脑成通用萌妹。
+  - **年龄感与宽袖铁律**：不要写 `slender / sharp chin`（立绘拉老成御姐）也不要堆 `cute / petite / large head`（滑向幼态萝莉）；做抬手/托肘/扶额动作时必须写明**双臂穿在宽黑袍袖内**，防止漏出紧身白衬衫长袖破坏版型。
 - **已验证方案与画师串**：
   - **原案画师权威标签**：`artist: azuuru`（双 u，2026-11-18 A/B 实测确认；废用 `azuru`）。
+  - **多姿势竖版立绘黄金配方（2026-12-17 四套姿势实测通过）**：`Tsubaki.3 Flash (V2 开启, XL 档)` + **`2:3`（`1152×1744`）** + 轻权 **`(artist: azuuru:0.6)`** + 清晰二重赛璐璐词，**不挂 `@image` 参考图、不加 LoRA**。对强原生角色伊蕾娜，挂 `@image1` 改大姿势反而会注意力涣散掉画质；纯文生同模板只改 `POSE / EXPRESSION` 段已连续稳出站姿、托肘思考、托手闭眼自信、扶额晕眩四套高度统一基座。因宽帽檐占位，竖版切 **`2:3`**（比 `3:5` 更稳保头脸大小），实机 16:9 与无帽角色同框时按眼线放大约 `×1.13` 即可平视对齐。
   - **16:9 草原/高空飞行 CG**：推荐 `Tsubaki.3 Flash (XL 档)` + 三段式 CG 管线；洗 GPT 味或调画风可用提高权重的 `azuuru + yoneyama mai`，或商业手游 CG 向 `mochizuki_shiina`；非对称手势（如一手后撑扫帚、一手搭膝）需在 `PRESERVE` 拆写左右手位置。
-  - **竖版立绘偏好参考**：`3:5`（`768×1280`）或 `3:4`，品质 `M` 探索、`XL` 定稿。
+- **关联案例**：[PX-20261217-ELAINA-4POSE-AZUURU-SUITE.md](../cases/character-workflows/PX-20261217-ELAINA-4POSE-AZUURU-SUITE.md)。
 
 ---
 
@@ -28,7 +30,8 @@
 - **已验证参考与模型记录**：
   - `Haruka v2` 认可基线：`莉迪娅 微笑2.png`（Seed `4775385404143189`，`3:5` `768×1280`，`Euler a`，`20` 步，`CFG 5`）；自训画风 LoRA `rpg立绘画风 V1`（触发词 `bottlevnstyle`）。
   - `Tsubaki.3` 双参考迁移：挂用户指定的设计图 + 画风图（具体图号按本轮指定）；警惕与表情差分不要误复制伊蕾娜扶帽动作。
-- **关联案例**：[cases/character-workflows/](../cases/character-workflows/) 下的 `PX-20261019-LYDIA-*` 与 `PX-20261022-LYDIA-EXPRESSIONS.md`。
+  - **避脸对齐 `azuuru` 轻小说画风（2026-12-17 实测通过）**：整图重绘会优先把原版莉迪娅的脸洗成尖下巴细眼御姐；改用 **PixAI 画布局部重绘（Inpaint）沿白衬衫领口仅遮罩领口以下衣物与双手**（头脸 100% 保护在遮罩外），提示词仅写遮罩区衣物与 `(artist: azuuru:0.8)`，参数 `自訂 · 羽化 8 / 強度 0.70 / 創意 0.50 / 結構 0.50 / 時長 0.40 / 匹配原圖色彩 關`，可零接缝把硬黑线衣服升级至与新版伊蕾娜同框和谐。
+- **关联案例**：[cases/character-workflows/](../cases/character-workflows/) 下的 `PX-20261019-LYDIA-*`、`PX-20261022-LYDIA-EXPRESSIONS.md` 与 [PX-20261217-LYDIA-INPAINT-STYLE-ALIGN.md](../cases/redraw-and-edits/PX-20261217-LYDIA-INPAINT-STYLE-ALIGN.md)。
 
 ---
 
